@@ -78,11 +78,11 @@ fun HomeScreen(
     val shuffled = remember(art) { art.shuffled() }
     val entries = buildList {
         actions.forEach { add(MenuEntry(it.note, MenuPreview.None, { onSourceAction(it.action) }, leading = PodiumSymbol.Lock, chevron = false)) }
-        add(MenuEntry("Music", MenuPreview.Artwork(art), onMusic))
-        if (onOnline != null) add(MenuEntry("Online", if (onlineArtwork.isEmpty()) MenuPreview.None else MenuPreview.Carousel(onlineArtwork), onOnline))
-        add(MenuEntry("Shuffle songs", MenuPreview.Carousel(shuffled), onShuffleSongs, chevron = false))
-        if (nowPlayingActive) add(MenuEntry("Now Playing", MenuPreview.Artwork(listOfNotNull(nowPlayingArtwork)), onNowPlaying))
-        add(MenuEntry("Settings", MenuPreview.Instrument, onSettings))
+        add(MenuEntry("الموسيقى", MenuPreview.Artwork(art), onMusic))
+        if (onOnline != null) add(MenuEntry("أونلاين", if (onlineArtwork.isEmpty()) MenuPreview.None else MenuPreview.Carousel(onlineArtwork), onOnline))
+        add(MenuEntry("خلط الأغاني", MenuPreview.Carousel(shuffled), onShuffleSongs, chevron = false))
+        if (nowPlayingActive) add(MenuEntry("قيد التشغيل", MenuPreview.Artwork(listOfNotNull(nowPlayingArtwork)), onNowPlaying))
+        add(MenuEntry("الإعدادات", MenuPreview.Instrument, onSettings))
     }
     PaperMenu(entries, "home")
 }
@@ -116,12 +116,12 @@ fun MusicScreen(
     val playlistArt = remember(playlistList) { playlistList.orEmpty().flatMap { it.covers.take(2) }.distinct().take(8) }
     val entries = buildList {
         actions.forEach { add(MenuEntry(it.note, MenuPreview.None, { onSourceAction(it.action) }, leading = PodiumSymbol.Lock, chevron = false)) }
-        add(MenuEntry("Cover Flow", MenuPreview.Carousel(albumArt), onCoverFlow))
-        add(MenuEntry("Albums", MenuPreview.Artwork(albumArt), onAlbums))
-        add(MenuEntry("Artists", if (artistArt.isEmpty()) MenuPreview.None else MenuPreview.Artwork(artistArt, round = true), onArtists))
-        add(MenuEntry("Songs", MenuPreview.Artwork(songArt), onSongs))
-        add(MenuEntry("Favorites", if (favoriteArt.isEmpty()) MenuPreview.None else MenuPreview.Artwork(favoriteArt), onFavorites))
-        if (playlists != null) add(MenuEntry("Playlists", if (playlistArt.isEmpty()) MenuPreview.None else MenuPreview.Artwork(playlistArt), onPlaylists))
+        add(MenuEntry("تدفّق الأغلفة", MenuPreview.Carousel(albumArt), onCoverFlow))
+        add(MenuEntry("الألبومات", MenuPreview.Artwork(albumArt), onAlbums))
+        add(MenuEntry("الفنانون", if (artistArt.isEmpty()) MenuPreview.None else MenuPreview.Artwork(artistArt, round = true), onArtists))
+        add(MenuEntry("الأغاني", MenuPreview.Artwork(songArt), onSongs))
+        add(MenuEntry("المفضلة", if (favoriteArt.isEmpty()) MenuPreview.None else MenuPreview.Artwork(favoriteArt), onFavorites))
+        if (playlists != null) add(MenuEntry("قوائم التشغيل", if (playlistArt.isEmpty()) MenuPreview.None else MenuPreview.Artwork(playlistArt), onPlaylists))
     }
     PaperMenu(entries, "music")
 }
@@ -147,9 +147,9 @@ fun SongsScreen(
     ListInputEffect(focus, onActivate = { onPlay(tracks, it) }, onLongPress = showMenu)
 
     when {
-        state is LibraryState.Loading -> LoadingScreen("Reading your music")
+        state is LibraryState.Loading -> LoadingScreen("قراءة موسيقاك")
         tracks.isEmpty() -> Box(Modifier.fillMaxSize().padding(top = insets.top, bottom = insets.bottom), contentAlignment = Alignment.Center) {
-            MessageState(PodiumSymbol.Note, "No songs yet", noMusicMessage(actions.isNotEmpty()))
+            MessageState(PodiumSymbol.Note, "لا أغاني بعد", noMusicMessage(actions.isNotEmpty()))
         }
         else -> FocusList(
             items = tracks,

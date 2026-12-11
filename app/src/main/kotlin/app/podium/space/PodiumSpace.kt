@@ -317,8 +317,8 @@ fun PodiumSpace(
                             }
                         }
                         .semantics {
-                            contentDescription = "Your Podium"
-                            onClick("Look at your Podium, or return to it when it's close") {
+                            contentDescription = "Podium الخاص بك"
+                            onClick("انظر إلى Podium، أو عد إليه عندما يكون قريبًا") {
                                 if (state.focus == SpaceFocus.SETTINGS) state.focusPodium() else state.leave()
                                 true
                             }

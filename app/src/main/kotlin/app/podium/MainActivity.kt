@@ -57,7 +57,13 @@ class MainActivity : ComponentActivity() {
         handleDebugIntent(intent, graph)
         applyDebugWindowCommand(intent, this)
         setContent {
-            PodiumApp(graph, onSourceAction = ::perform, onTurnOff = ::turnOff)
+            // Arabic-only build: the whole interface lays out right-to-left, whatever the phone's own
+            // language is set to.
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Rtl,
+            ) {
+                PodiumApp(graph, onSourceAction = ::perform, onTurnOff = ::turnOff)
+            }
         }
         // Full screen (D-85): Android's bars hidden while the setting is on; a swipe from the edge
         // shows them for a moment.

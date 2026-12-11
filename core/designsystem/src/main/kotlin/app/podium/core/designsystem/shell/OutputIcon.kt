@@ -21,10 +21,10 @@ import app.podium.core.designsystem.symbol.Symbol
 
 /** What the status bar says about the music's output (D-52). Muted outranks where it goes. */
 enum class OutputIndicator(val description: String) {
-    MUTED("Muted"),
-    BLUETOOTH("Playing through Bluetooth"),
-    HEADPHONES("Playing through headphones"),
-    PHONE_SPEAKER("Playing through the phone speaker"),
+    MUTED("صامت"),
+    BLUETOOTH("يعمل عبر البلوتوث"),
+    HEADPHONES("يعمل عبر السماعات"),
+    PHONE_SPEAKER("يعمل عبر سماعة الهاتف"),
 }
 
 /**

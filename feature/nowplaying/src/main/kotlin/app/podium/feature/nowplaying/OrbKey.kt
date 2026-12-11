@@ -106,7 +106,7 @@ internal fun OrbKey(p: NowPlayingParts, diameter: Dp, modifier: Modifier = Modif
             }
             .semantics {
                 role = Role.Button
-                contentDescription = if (playing) "Pause" else "Play"
+                contentDescription = if (playing) "إيقاف مؤقت" else "تشغيل"
             },
     )
 }

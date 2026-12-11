@@ -119,29 +119,29 @@ fun OnlineSearchScreen(repository: OnlineRepository, actions: OnlineActions, nav
                     val v = r.value
                     if (songs.isEmpty() && v.artists.isEmpty() && v.albums.isEmpty() && v.playlists.isEmpty() && v.videos.isEmpty()) {
                         val account = repository.status.value?.account
-                        add(SearchRow.Message(if (account != null && !account.signedIn) "Nothing found. Signing in opens the full catalogue." else "Nothing found. Try other words."))
+                        add(SearchRow.Message(if (account != null && !account.signedIn) "لا نتائج. تسجيل الدخول يفتح الكتالوج الكامل." else "لا نتائج. جرّب كلمات أخرى."))
                     }
                     // Songs always lead, then albums (D-80).
                     if (songs.isNotEmpty()) {
-                        add(SearchRow.Section("Songs"))
+                        add(SearchRow.Section("الأغاني"))
                         val shown = if (songsExpanded) songs else songs.take(SONGS_PREVIEW)
                         shown.forEach { add(SearchRow.Song(it)) }
                         if (songs.size > shown.size || !moreExhausted) add(SearchRow.MoreSongs)
                     }
                     if (v.albums.isNotEmpty()) {
-                        add(SearchRow.Section("Albums"))
+                        add(SearchRow.Section("الألبومات"))
                         v.albums.forEach { add(SearchRow.Album(it)) }
                     }
                     if (v.artists.isNotEmpty()) {
-                        add(SearchRow.Section("Artists"))
+                        add(SearchRow.Section("الفنانون"))
                         v.artists.forEach { add(SearchRow.Artist(it)) }
                     }
                     if (v.playlists.isNotEmpty()) {
-                        add(SearchRow.Section("Playlists"))
+                        add(SearchRow.Section("قوائم التشغيل"))
                         v.playlists.forEach { add(SearchRow.Playlist(it)) }
                     }
                     if (v.videos.isNotEmpty()) {
-                        add(SearchRow.Section("Videos"))
+                        add(SearchRow.Section("الفيديوهات"))
                         v.videos.forEach { add(SearchRow.Video(it)) }
                     }
                 }
@@ -225,23 +225,23 @@ fun OnlineSearchScreen(repository: OnlineRepository, actions: OnlineActions, nav
             SearchRow.Field -> SearchField(query, { query = it }, fieldFocus, onDone = { focusManager.clearFocus() })
             is SearchRow.Section -> SectionLabel(row.title)
             is SearchRow.Song -> OnlineTrackRow(row.track, focused, liked = row.track.id in likedIds)
-            SearchRow.MoreSongs -> MenuRow("More songs", focused, leading = PodiumSymbol.More, showChevron = false)
+            SearchRow.MoreSongs -> MenuRow("أغانٍ أكثر", focused, leading = PodiumSymbol.More, showChevron = false)
             is SearchRow.Video -> OnlineTrackRow(row.track, focused, liked = row.track.id in likedIds)
             is SearchRow.Artist -> OnlineArtistRow(row.artist, focused)
             is SearchRow.Album -> TrackRow(row.album.title, row.album.artistDisplay, focused, row.album.artwork?.uri, trailing = row.album.year?.toString())
             is SearchRow.Playlist -> TrackRow(row.playlist.title, row.playlist.ownerName, focused, row.playlist.artwork?.uri, trailing = row.playlist.trackCount?.toString())
             is SearchRow.Message -> SectionLabel(row.text)
-            SearchRow.Loading -> LoadingRow("Searching")
+            SearchRow.Loading -> LoadingRow("جارٍ البحث")
         }
     }
 }
 
 private fun failureText(error: PodiumError) = when (error) {
-    PodiumError.Offline -> "You're offline. Music on this phone still plays."
-    is PodiumError.RateLimited -> "Too many requests. Wait a moment and type again."
-    is PodiumError.PolicyDisabled -> "Online music is off. Turn it on in Settings to search."
-    is PodiumError.AuthExpired -> "Your sign-in expired. Sign in again from Settings."
-    else -> "Couldn't reach online music. Check your connection."
+    PodiumError.Offline -> "أنت غير متصل. موسيقى هذا الهاتف تعمل كما هي."
+    is PodiumError.RateLimited -> "طلبات كثيرة جدًا. انتظر قليلًا واكتب مجددًا."
+    is PodiumError.PolicyDisabled -> "الموسيقى أونلاين مغلقة. شغّلها من الإعدادات للبحث."
+    is PodiumError.AuthExpired -> "انتهت صلاحية تسجيل دخولك. سجّل الدخول مجددًا من الإعدادات."
+    else -> "تعذّر الوصول إلى الموسيقى أونلاين. تحقق من اتصالك."
 }
 
 /** The search box: a hairline field on the paper, in the theme's own type. */
@@ -251,8 +251,8 @@ internal fun SearchField(
     onChange: (String) -> Unit,
     focus: FocusRequester,
     onDone: () -> Unit,
-    placeholder: String = "Songs, artists, albums",
-    description: String = "Search online",
+    placeholder: String = "أغانٍ، فنانون، ألبومات",
+    description: String = "ابحث أونلاين",
     search: Boolean = true,
 ) = PaperTextField(value, onChange, focus, onDone, placeholder, description, if (search) KeyboardAction.SEARCH else KeyboardAction.DONE)
 

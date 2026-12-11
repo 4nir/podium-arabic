@@ -76,7 +76,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 private enum class MakerStep { LOADING, FINDING, CUT, BORDER, SAVING, FAILED }
-private enum class CutTool(val label: String) { SUBJECT("Subject"), ADD("Add"), ERASE("Erase") }
+private enum class CutTool(val label: String) { SUBJECT("الموضوع"), ADD("إضافة"), ERASE("مسح") }
 
 /**
  * Making a sticker (D-55): the chosen picture, its subject found on the phone and lit (the rest
@@ -121,7 +121,7 @@ fun StickerMaker(
                 null
             }
             if (found == null) {
-                note = "Podium couldn't look into this picture. Choose another one."
+                note = "لم يستطع Podium فحص هذه الصورة. اختر أخرى."
                 step = MakerStep.FAILED
                 return@launch
             }
@@ -130,7 +130,7 @@ fun StickerMaker(
             hasMask = true
             refresh()
             note = if (StickerPictures.coverage(found) < MIN_COVERAGE) {
-                "No subject there. Tap the subject, or keep part of the picture with Add."
+                "لا موضوع هنا. المس الموضوع، أو احتفظ بجزء من الصورة عبر إضافة."
             } else {
                 null
             }
@@ -141,7 +141,7 @@ fun StickerMaker(
     LaunchedEffect(source) {
         val pic = withContext(Dispatchers.IO) { StickerPictures.decode(context, source) }
         if (pic == null) {
-            note = "Podium couldn't open that picture. Choose another one."
+            note = "لم يستطع Podium فتح تلك الصورة. اختر أخرى."
             step = MakerStep.FAILED
         } else {
             picture = pic
@@ -155,7 +155,7 @@ fun StickerMaker(
         scope.launch {
             val cut = withContext(Dispatchers.Default) { StickerArt.cutout(pic, StickerArt.alphaFrom(kept, MASK, pic.width, pic.height)) }
             if (cut == null) {
-                note = "Nothing is kept yet. Tap the subject, or keep part of the picture with Add."
+                note = "لم يُحفظ شيء بعد. المس الموضوع، أو احتفظ بجزء من الصورة عبر إضافة."
             } else {
                 cutout = cut
                 note = null
@@ -178,7 +178,7 @@ fun StickerMaker(
                 runCatching { store.add(StickerArt.compose(cut, border, thickness), cut, border, thickness) }.getOrNull()
             }
             if (sticker == null) {
-                note = "Podium couldn't keep the sticker; the phone may be full. Free some space and try again."
+                note = "لم يستطع Podium حفظ الملصق؛ قد تكون ذاكرة الهاتف ممتلئة. فرّغ مساحة وحاول مجددًا."
                 step = MakerStep.BORDER
             } else {
                 onSaved(sticker)
@@ -198,12 +198,12 @@ fun StickerMaker(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             PodiumText(
-                if (step == MakerStep.BORDER || step == MakerStep.SAVING) "Border" else "New sticker",
+                if (step == MakerStep.BORDER || step == MakerStep.SAVING) "الإطار" else "ملصق جديد",
                 PodiumTheme.type.title,
                 ink.labelPrimary,
                 Modifier.weight(1f),
             )
-            SmallKey("Cancel", onCancel)
+            SmallKey("إلغاء", onCancel)
         }
         Spacer(Modifier.height(Spacing.m))
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -226,9 +226,9 @@ fun StickerMaker(
                 }
             }
             val working = when (step) {
-                MakerStep.LOADING -> "Opening the picture…"
-                MakerStep.FINDING -> "Finding the subject…"
-                MakerStep.SAVING -> "Keeping your sticker…"
+                MakerStep.LOADING -> "جارٍ فتح الصورة…"
+                MakerStep.FINDING -> "جارٍ إيجاد الموضوع…"
+                MakerStep.SAVING -> "جارٍ حفظ ملصقك…"
                 else -> null
             }
             if (working != null) {
@@ -259,7 +259,7 @@ fun StickerMaker(
                 onSave = ::save,
                 enabled = step == MakerStep.BORDER,
             )
-            MakerStep.FAILED -> PanelButton("Close", onCancel)
+            MakerStep.FAILED -> PanelButton("إغلاق", onCancel)
         }
     }
 }
@@ -290,9 +290,9 @@ private fun CutView(
             .clip(ContinuousShape(12.dp))
             .semantics {
                 contentDescription = when (tool) {
-                    CutTool.SUBJECT -> "The picture. Tap the subject to keep it."
-                    CutTool.ADD -> "The picture. Paint to keep more of it."
-                    CutTool.ERASE -> "The picture. Paint to leave part of it out."
+                    CutTool.SUBJECT -> "الصورة. المس الموضوع للاحتفاظ به."
+                    CutTool.ADD -> "الصورة. ارسم للاحتفاظ بجزء أكثر."
+                    CutTool.ERASE -> "الصورة. ارسم لاستثناء جزء منها."
                 }
             }
             .pointerInput(tool, picture) {
@@ -367,9 +367,9 @@ private fun ColumnScope.CutControls(
     val ink = CarbonColors
     PodiumText(
         when (tool) {
-            CutTool.SUBJECT -> "Tap what you want to keep."
-            CutTool.ADD -> "Paint over what should be kept."
-            CutTool.ERASE -> "Paint over what should go."
+            CutTool.SUBJECT -> "المس ما تريد الاحتفاظ به."
+            CutTool.ADD -> "ارسم فوق ما يجب الاحتفاظ به."
+            CutTool.ERASE -> "ارسم فوق ما يجب استثناؤه."
         },
         PodiumTheme.type.caption,
         ink.labelTertiary,
@@ -378,9 +378,9 @@ private fun ColumnScope.CutControls(
     SegmentedKeys(CutTool.entries.map { it.label }, tool.ordinal, { onTool(CutTool.entries[it]) }, Modifier.fillMaxWidth())
     Spacer(Modifier.height(Spacing.s))
     Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        PanelButton("Undo", { if (enabled && canUndo) onUndo() }, Modifier.weight(1f), emphasized = false, color = if (canUndo) null else ink.labelTertiary)
-        PanelButton("Redo", { if (enabled && canRedo) onRedo() }, Modifier.weight(1f), emphasized = false, color = if (canRedo) null else ink.labelTertiary)
-        PanelButton("Next", { if (enabled) onNext() }, Modifier.weight(1.4f))
+        PanelButton("تراجع", { if (enabled && canUndo) onUndo() }, Modifier.weight(1f), emphasized = false, color = if (canUndo) null else ink.labelTertiary)
+        PanelButton("إعادة", { if (enabled && canRedo) onRedo() }, Modifier.weight(1f), emphasized = false, color = if (canRedo) null else ink.labelTertiary)
+        PanelButton("التالي", { if (enabled) onNext() }, Modifier.weight(1.4f))
     }
 }
 
@@ -392,7 +392,7 @@ private fun BorderPreview(preview: ImageBitmap?) {
             .fillMaxSize()
             .clip(ContinuousShape(12.dp))
             .background(NeutralGrey)
-            .semantics { contentDescription = "Your sticker" },
+            .semantics { contentDescription = "ملصقك" },
     ) {
         val image = preview ?: return@Canvas
         val box = fit(image.width, image.height, Size(size.width * 0.86f, size.height * 0.86f))
@@ -418,12 +418,12 @@ private fun ColumnScope.BorderControls(
     enabled: Boolean,
 ) {
     val ink = CarbonColors
-    val borders = listOf(StickerBorder.NONE to "Off", StickerBorder.BLACK to "Black", StickerBorder.WHITE to "White")
+    val borders = listOf(StickerBorder.NONE to "بلا", StickerBorder.BLACK to "أسود", StickerBorder.WHITE to "أبيض")
     SegmentedKeys(borders.map { it.second }, borders.indexOfFirst { it.first == border }, { onBorder(borders[it].first) }, Modifier.fillMaxWidth())
     Spacer(Modifier.height(Spacing.s))
     if (border != StickerBorder.NONE) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            PodiumText("Thickness", PodiumTheme.type.rowSecondary, ink.labelSecondary, Modifier.weight(1f))
+            PodiumText("السماكة", PodiumTheme.type.rowSecondary, ink.labelSecondary, Modifier.weight(1f))
             PodiumText(thicknessWord(thickness), PodiumTheme.type.caption, ink.labelTertiary)
         }
         Spacer(Modifier.height(Spacing.xs))
@@ -431,16 +431,16 @@ private fun ColumnScope.BorderControls(
         Spacer(Modifier.height(Spacing.s))
     }
     Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        PanelButton("Back", { if (enabled) onBack() }, Modifier.weight(1f), emphasized = false)
-        PanelButton("Save sticker", { if (enabled) onSave() }, Modifier.weight(1.6f))
+        PanelButton("رجوع", { if (enabled) onBack() }, Modifier.weight(1f), emphasized = false)
+        PanelButton("حفظ الملصق", { if (enabled) onSave() }, Modifier.weight(1.6f))
     }
 }
 
 private fun thicknessWord(t: Float) = when {
-    t < 0.25f -> "Fine"
-    t < 0.6f -> "Medium"
-    t < 0.85f -> "Thick"
-    else -> "Bold"
+    t < 0.25f -> "رفيع"
+    t < 0.6f -> "متوسط"
+    t < 0.85f -> "سميك"
+    else -> "عريض"
 }
 
 /** A plain bar: the filled part lit, a round thumb; a touch or a drag sets it. */
@@ -453,7 +453,7 @@ private fun ThicknessBar(value: Float, onValue: (Float) -> Unit) {
             .fillMaxWidth()
             .height(28.dp)
             .semantics {
-                contentDescription = "Border thickness"
+                contentDescription = "سماكة الإطار"
                 stateDescription = thicknessWord(value)
                 progressBarRangeInfo = ProgressBarRangeInfo(value, 0f..1f)
                 setProgress { set(it.coerceIn(0f, 1f)); true }

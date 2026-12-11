@@ -94,13 +94,13 @@ fun StatusLeds(battery: BatteryLevel?, activity: Flow<Unit>, palette: ShellPalet
     Row(
         modifier.semantics {
             contentDescription = buildString {
-                battery?.let { append("Battery ${it.percent} percent"); if (it.charging) append(", charging") }
+                battery?.let { append("البطارية ${it.percent} بالمئة"); if (it.charging) append("، تشحن") }
             }
         },
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Led(battery?.let { batteryColor(it.percent) } ?: LedOff, batteryLight, "Battery", legend)
-        Led(DiskAmber, { disk.value }, "Disk", legend)
+        Led(battery?.let { batteryColor(it.percent) } ?: LedOff, batteryLight, "البطارية", legend)
+        Led(DiskAmber, { disk.value }, "القرص", legend)
     }
 }
 

@@ -89,14 +89,14 @@ fun PlaylistsScreen(repository: PlaylistRepository, onOpen: (LibraryPlaylist) ->
         modifier = Modifier.fillMaxSize(),
     ) { row, _, focused ->
         when (row) {
-            PlaylistsRow.New -> MenuRow("New playlist", focused, leading = PodiumSymbol.Queue)
+            PlaylistsRow.New -> MenuRow("قائمة جديدة", focused, leading = PodiumSymbol.Queue)
             is PlaylistsRow.One -> TrackRow(
                 row.playlist.name,
-                if (row.playlist.trackCount == 0) "No songs yet" else songCount(row.playlist.trackCount),
+                if (row.playlist.trackCount == 0) "لا أغاني بعد" else songCount(row.playlist.trackCount),
                 focused,
                 row.playlist.covers.firstOrNull(),
             )
-            PlaylistsRow.Hint -> SectionHeader("Make one here, or hold Center on any song and choose Add to playlist.")
+            PlaylistsRow.Hint -> SectionHeader("أنشئ واحدة هنا، أو اضغط مطوّلًا على أي أغنية واختر إضافة إلى قائمة تشغيل.")
         }
     }
 }
@@ -186,13 +186,13 @@ fun PlaylistScreen(
             PlaylistRow.Rename -> onRename(title)
             PlaylistRow.Delete -> overlay.show(
                 MenuSpec(
-                    "Delete “$title”?",
+                    "حذف «$title»؟",
                     listOf(
-                        MenuAction("Delete playlist") {
+                        MenuAction("حذف القائمة") {
                             repository.delete(playlistId)
                             onDeleted()
                         },
-                        MenuAction("Keep it") {},
+                        MenuAction("الإبقاء عليها") {},
                     ),
                 ),
             )
@@ -208,7 +208,7 @@ fun PlaylistScreen(
                     track.title,
                     buildList {
                         add(
-                            MenuAction("Move", enabled = entries.size > 1) {
+                            MenuAction("نقل", enabled = entries.size > 1) {
                                 // Picked up (D-105).
                                 haptics.dragStart()
                                 moving = row.entry.entryId
@@ -216,14 +216,14 @@ fun PlaylistScreen(
                             },
                         )
                         add(
-                            MenuAction("Remove from playlist") {
+                            MenuAction("إزالة من القائمة") {
                                 placed = latest.filterNot { it.entryId == row.entry.entryId }
                                 repository.remove(playlistId, row.entry.entryId)
                             },
                         )
-                        add(MenuAction("Play next") { onPlayNext(track) })
-                        add(MenuAction("Add to Up Next") { onAddToQueue(track) })
-                        if (picker != null) add(MenuAction("Add to playlist") { picker.show(overlay, listOf(track.id)) })
+                        add(MenuAction("شغّلها بعدها") { onPlayNext(track) })
+                        add(MenuAction("إضافة إلى التالي") { onAddToQueue(track) })
+                        if (picker != null) add(MenuAction("إضافة إلى قائمة تشغيل") { picker.show(overlay, listOf(track.id)) })
                     },
                 ),
             )
@@ -270,7 +270,7 @@ fun PlaylistScreen(
         return
     }
     if (detail == null) {
-        EmptyState(PodiumSymbol.Queue, "This playlist isn't here anymore", "It may have been deleted. Go back to Playlists.")
+        EmptyState(PodiumSymbol.Queue, "هذه القائمة لم تعد موجودة", "ربما حُذفت. ارجع إلى قوائم التشغيل.")
         return
     }
     FocusList(
@@ -293,21 +293,21 @@ fun PlaylistScreen(
             PlaylistRow.Header -> DetailHeader(
                 covers.firstOrNull(),
                 title,
-                if (entries.isEmpty()) "No songs yet" else songCount(entries.size),
+                if (entries.isEmpty()) "لا أغاني بعد" else songCount(entries.size),
                 listOfNotNull(playlistLength(tracks)),
             )
-            PlaylistRow.Play -> MenuRow("Play", focused, leading = PodiumSymbol.Play, showChevron = false)
-            PlaylistRow.Shuffle -> MenuRow("Shuffle", focused, leading = PodiumSymbol.Shuffle, showChevron = false)
-            PlaylistRow.AddSongs -> MenuRow("Add songs", focused)
-            PlaylistRow.Rename -> MenuRow("Rename", focused)
-            PlaylistRow.Delete -> MenuRow("Delete playlist", focused, showChevron = false)
+            PlaylistRow.Play -> MenuRow("تشغيل", focused, leading = PodiumSymbol.Play, showChevron = false)
+            PlaylistRow.Shuffle -> MenuRow("خلط", focused, leading = PodiumSymbol.Shuffle, showChevron = false)
+            PlaylistRow.AddSongs -> MenuRow("إضافة أغانٍ", focused)
+            PlaylistRow.Rename -> MenuRow("إعادة تسمية", focused)
+            PlaylistRow.Delete -> MenuRow("حذف القائمة", focused, showChevron = false)
             is PlaylistRow.Song -> TrackRow(
                 title = row.entry.track.title,
                 subtitle = row.entry.track.artistDisplay,
                 focused = focused,
                 artworkUri = row.entry.track.artwork?.uri,
                 trailing = formatDuration(row.entry.track.durationMs),
-                note = if (row.entry.entryId == moving) "Turn to move, press to place" else null,
+                note = if (row.entry.entryId == moving) "أدر للنقل، اضغط للتثبيت" else null,
             )
         }
     }
@@ -348,8 +348,8 @@ fun AddSongsScreen(library: LibraryRepository, repository: PlaylistRepository, p
     }
     ListInputEffect(focus, onActivate = toggle)
     when {
-        loading -> LoadingScreen("Reading your music")
-        tracks.isEmpty() -> EmptyState(PodiumSymbol.Note, "No songs yet", noMusic(library))
+        loading -> LoadingScreen("قراءة موسيقاك")
+        tracks.isEmpty() -> EmptyState(PodiumSymbol.Note, "لا أغاني بعد", noMusic(library))
         else -> FocusList(
             items = tracks,
             state = focus,
@@ -365,7 +365,7 @@ fun AddSongsScreen(library: LibraryRepository, repository: PlaylistRepository, p
                 focused = focused,
                 artworkUri = track.artwork?.uri,
                 trailing = formatDuration(track.durationMs),
-                note = if (track.id in inPlaylist) "Added" else null,
+                note = if (track.id in inPlaylist) "مضافة" else null,
             )
         }
     }
@@ -432,9 +432,9 @@ fun NamePlaylistScreen(
         modifier = Modifier.fillMaxSize(),
     ) { row, _, focused ->
         if (row == "field") {
-            PaperTextField(name, { name = it }, fieldFocus, save, placeholder = "Playlist name", description = "Playlist name")
+            PaperTextField(name, { name = it }, fieldFocus, save, placeholder = "اسم القائمة", description = "اسم القائمة")
         } else {
-            MenuRow(if (playlistId == null) "Create playlist" else "Save name", focused, enabled = name.isNotBlank(), showChevron = false)
+            MenuRow(if (playlistId == null) "إنشاء قائمة" else "حفظ الاسم", focused, enabled = name.isNotBlank(), showChevron = false)
         }
     }
 }

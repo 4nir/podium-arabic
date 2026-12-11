@@ -45,7 +45,7 @@ fun TitleBarClock(color: Color, modifier: Modifier = Modifier) {
     val text = now.format(format)
     BasicText(
         text,
-        modifier.semantics { contentDescription = "Time $text" },
+        modifier.semantics { contentDescription = "الوقت $text" },
         style = PodiumTheme.type.caption.copy(color = color),
         maxLines = 1,
     )
@@ -62,7 +62,7 @@ fun TitleBarBattery(level: BatteryLevel, color: Color, modifier: Modifier = Modi
     Canvas(
         modifier
             .size(width = 23.dp, height = 11.dp)
-            .semantics { contentDescription = "Battery ${level.percent} percent" + if (level.charging) ", charging" else "" },
+            .semantics { contentDescription = "البطارية ${level.percent} بالمئة" + if (level.charging) "، تشحن" else "" },
     ) {
         val stroke = 1.2.dp.toPx()
         val nub = 1.8.dp.toPx()

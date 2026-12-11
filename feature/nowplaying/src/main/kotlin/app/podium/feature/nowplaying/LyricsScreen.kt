@@ -292,26 +292,26 @@ fun LyricsScreen(controller: PlaybackController, gateway: LyricsGateway, pulse: 
                 .pointerInput(Unit) { detectTapGestures(onTap = { details = !details }) },
         ) {
             when {
-                item == null -> Message("Nothing playing", "Choose a song, then open its lyrics.", ink, quiet)
-                item.kind == MediaKind.LIVE -> Message("Live radio", "A station plays many songs, so it has no lyrics here. Choose a song to see its words.", ink, quiet)
+                item == null -> Message("لا شيء قيد التشغيل", "اختر أغنية، ثم افتح كلماتها.", ink, quiet)
+                item.kind == MediaKind.LIVE -> Message("بث مباشر", "المحطة تشغّل أغاني كثيرة، لذلك لا كلمات لها هنا. اختر أغنية لترى كلماتها.", ink, quiet)
                 result == null -> Finding(ink, quiet)
                 result == LyricsResult.NeedsConsent -> Message(
-                    "Find lyrics online?",
-                    "Podium sends the song title, artist, album and length to ${gateway.attribution.name}. Press Center to allow. Menu goes back.",
+                    "هل تبحث عن الكلمات أونلاين؟",
+                    "يرسل Podium اسم الأغنية والفنان والألبوم والمدة إلى ${gateway.attribution.name}. اضغط الوسط للسماح. القائمة للرجوع.",
                     ink,
                     quiet,
                 )
                 // Classic: no words to show, so the orb shows the music (D-83).
-                result == LyricsResult.NotFound && orb.always -> OrbStage(controller, pulse, orb, advancing, following = true, paper, "No lyrics found", page = {})
-                result == LyricsResult.NotFound -> Message("No lyrics found", "Lyrics for this song aren't available.", ink, quiet)
-                result == LyricsResult.Offline -> Message("Lyrics unavailable offline", "Connect, then press Center to try again.", ink, quiet)
+                result == LyricsResult.NotFound && orb.always -> OrbStage(controller, pulse, orb, advancing, following = true, paper, "لا كلمات", page = {})
+                result == LyricsResult.NotFound -> Message("لا توجد كلمات", "كلمات هذه الأغنية غير متاحة.", ink, quiet)
+                result == LyricsResult.Offline -> Message("الكلمات غير متاحة بدون اتصال", "اتصل بالإنترنت، ثم اضغط الوسط للمحاولة مجددًا.", ink, quiet)
                 result is LyricsResult.RateLimited -> Message(
-                    "The lyrics service is busy",
-                    "It asked Podium to wait. Podium asks again by itself ${waitText((result as LyricsResult.RateLimited).retryInMs)}.",
+                    "خدمة الكلمات مشغولة",
+                    "طلبت من Podium الانتظار. سيسأل Podium من نفسه ${waitText((result as LyricsResult.RateLimited).retryInMs)}.",
                     ink,
                     quiet,
                 )
-                result == LyricsResult.Failed -> Message("Couldn't load lyrics", "Press Center to try again.", ink, quiet)
+                result == LyricsResult.Failed -> Message("تعذّر تحميل الكلمات", "اضغط الوسط للمحاولة مجددًا.", ink, quiet)
                 script != null && item != null -> {
                     // A song without words is drawn too: one instrumental composition across it.
                     val words = lyrics != Lyrics.Instrumental
@@ -324,14 +324,14 @@ fun LyricsScreen(controller: PlaybackController, gateway: LyricsGateway, pulse: 
                         readingLine = if (lyrics is Lyrics.Synced && following) -1 else index,
                         advancing = advancing,
                         pulse = pulse,
-                        description = if (words) lines.getOrElse(index) { "" } else "Instrumental. This song has no words.",
+                        description = if (words) lines.getOrElse(index) { "" } else "موسيقى. هذه الأغنية بلا كلمات.",
                     )
                     if (!words) {
-                        PodiumText("Instrumental", PodiumTheme.type.footnote, quiet, textAlign = TextAlign.Center, modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(top = 14.dp))
+                        PodiumText("موسيقى", PodiumTheme.type.footnote, quiet, textAlign = TextAlign.Center, modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(top = 14.dp))
                     }
                 }
-                lyrics == Lyrics.Instrumental && orb.always -> OrbStage(controller, pulse, orb, advancing, following = true, paper, "Instrumental", page = {})
-                lyrics == Lyrics.Instrumental -> Message("Instrumental", "This song has no words.", ink, quiet)
+                lyrics == Lyrics.Instrumental && orb.always -> OrbStage(controller, pulse, orb, advancing, following = true, paper, "موسيقى", page = {})
+                lyrics == Lyrics.Instrumental -> Message("موسيقى", "هذه الأغنية بلا كلمات.", ink, quiet)
                 else -> OrbStage(controller, pulse, orb, advancing, following = lyrics is Lyrics.Synced && following, paper, caption = null) { swell ->
                     Lyric(lines.getOrElse(index) { "" }, ink, quiet, if (lyrics is Lyrics.Synced) shown else Int.MAX_VALUE, swell)
                 }
@@ -341,15 +341,15 @@ fun LyricsScreen(controller: PlaybackController, gateway: LyricsGateway, pulse: 
                     PodiumText(item.title, PodiumTheme.type.footnote, quiet, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                     val note = buildString {
                         append(item.artistDisplay)
-                        if (lyrics is Lyrics.Plain) append(". Not synced: turn the Wheel to read")
-                        if (lyrics is Lyrics.Synced && lyrics.estimated) append(". Timing estimated by Podium")
+                        if (lyrics is Lyrics.Plain) append(". غير متزامنة: أدر العجلة للقراءة")
+                        if (lyrics is Lyrics.Synced && lyrics.estimated) append(". التوقيت مقدّر من Podium")
                         // Most lyrics time whole lines: the words' pace inside a line is then Podium's estimate.
-                        if (lyrics is Lyrics.Synced && lyrics.lines.getOrNull(index)?.let(WordTiming::isEstimated) == true) append(". Words paced to the line")
-                        if (lyrics is Lyrics.Synced && !following) append(". Center returns to the music")
+                        if (lyrics is Lyrics.Synced && lyrics.lines.getOrNull(index)?.let(WordTiming::isEstimated) == true) append(". الكلمات موزّعة على السطر")
+                        if (lyrics is Lyrics.Synced && !following) append(". الوسط يعيدك إلى الموسيقى")
                     }
                     PodiumText(note, PodiumTheme.type.footnote, quiet, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                     if (result is LyricsResult.Found) {
-                        PodiumText("Lyrics from ${gateway.attribution.name}", PodiumTheme.type.footnote, quiet, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                        PodiumText("الكلمات من ${gateway.attribution.name}", PodiumTheme.type.footnote, quiet, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                     }
                 }
             }
@@ -433,12 +433,12 @@ private fun Lyric(text: String, color: Color, quiet: Color, shown: Int, swell: (
 @Composable
 private fun Finding(ink: Color, quiet: Color) {
     Column(
-        Modifier.fillMaxSize().semantics { contentDescription = "Finding lyrics" },
+        Modifier.fillMaxSize().semantics { contentDescription = "البحث عن الكلمات" },
         verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Pinwheel(size = 34.dp, color = ink)
-        PodiumText("Finding lyrics", PodiumTheme.type.footnote, quiet, modifier = Modifier.padding(top = 14.dp))
+        PodiumText("البحث عن الكلمات", PodiumTheme.type.footnote, quiet, modifier = Modifier.padding(top = 14.dp))
     }
 }
 
@@ -485,7 +485,7 @@ private fun upcomingLine(lyrics: Lyrics.Synced, positionMs: Long): Int {
 /** "in 40 s", "in 2 min": how long until Podium asks the lyrics service again. */
 private fun waitText(ms: Long): String {
     val seconds = ((ms + RETRY_SLACK_MS + 999) / 1000).coerceAtLeast(1)
-    return if (seconds < 90) "in $seconds s" else "in ${(seconds + 30) / 60} min"
+    return if (seconds < 90) "بعد $seconds ث" else "بعد ${(seconds + 30) / 60} دقيقة"
 }
 
 private const val RETRY_SLACK_MS = 500L

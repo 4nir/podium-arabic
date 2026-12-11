@@ -89,7 +89,7 @@ fun Pinwheel(modifier: Modifier = Modifier, size: Dp = 28.dp, color: Color = Pod
  * [LOADING_DELAY_MS] before showing, so a fast answer never flashes a loading screen.
  */
 @Composable
-fun LoadingScreen(label: String = "Loading", modifier: Modifier = Modifier) {
+fun LoadingScreen(label: String = "جارٍ التحميل", modifier: Modifier = Modifier) {
     val insets = LocalScreenInsets.current
     Box(
         modifier

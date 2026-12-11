@@ -50,7 +50,7 @@ internal class YouTubeLiveSearch(
     private val transport: HttpTransport,
     private val userAgent: () -> String,
     private val region: () -> String = { "US" },
-    private val language: String = "en",
+    private val language: String = "ar",
 ) {
     @Volatile private var version: String = FALLBACK_VERSION
     @Volatile private var learned = false

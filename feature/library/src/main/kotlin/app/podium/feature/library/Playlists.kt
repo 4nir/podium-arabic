@@ -77,10 +77,10 @@ class PlaylistPicker(
             val playlists = repository.playlists.value.orEmpty()
             overlay.show(
                 MenuSpec(
-                    if (songs.size == 1) "Add to playlist" else "Add ${songs.size} songs to a playlist",
+                    if (songs.size == 1) "إضافة إلى قائمة تشغيل" else "إضافة ${songs.size} أغنية إلى قائمة تشغيل",
                     buildList {
                         add(
-                            MenuAction("New playlist") {
+                            MenuAction("قائمة جديدة") {
                                 PendingPlaylistSongs.songs = songs
                                 onNewPlaylist()
                             },
@@ -105,7 +105,7 @@ class PlaylistPicker(
 }
 
 /** What a playlist that already holds the songs says, as Add songs says it of a row (D-106, D-110). */
-const val ADDED = "Added"
+const val ADDED = "مضافة"
 
 val LocalPlaylistPicker = staticCompositionLocalOf<PlaylistPicker?> { null }
 
@@ -114,7 +114,7 @@ object PendingPlaylistSongs {
     var songs: List<TrackId> = emptyList()
 }
 
-internal fun songCount(n: Int) = if (n == 1) "1 song" else "$n songs"
+internal fun songCount(n: Int) = if (n == 1) "أغنية واحدة" else "$n أغنية"
 
 /** A playlist's length: "48 min", "1 hr 12 min"; null when nothing in it says how long it is. */
 internal fun playlistLength(tracks: List<Track>): String? {
@@ -122,5 +122,5 @@ internal fun playlistLength(tracks: List<Track>): String? {
     if (ms <= 0L) return null
     val minutes = ((ms + 30_000) / 60_000).coerceAtLeast(1)
     val hours = minutes / 60
-    return if (hours == 0L) "$minutes min" else if (minutes % 60 == 0L) "$hours hr" else "$hours hr ${minutes % 60} min"
+    return if (hours == 0L) "$minutes دقيقة" else if (minutes % 60 == 0L) "$hours ساعة" else "$hours ساعة و${minutes % 60} دقيقة"
 }

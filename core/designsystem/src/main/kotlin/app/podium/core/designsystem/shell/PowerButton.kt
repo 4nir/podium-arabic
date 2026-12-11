@@ -99,8 +99,8 @@ fun PowerButton(on: Boolean, palette: ShellPalette, onToggle: () -> Unit, modifi
             }
             .semantics {
                 role = Role.Button
-                contentDescription = "Power"
-                stateDescription = if (on) "On" else "Off"
+                contentDescription = "الطاقة"
+                stateDescription = if (on) "مفتوح" else "مغلق"
                 onClick { currentOnToggle(); true }
             },
         contentAlignment = Alignment.Center,

@@ -65,9 +65,9 @@ fun Farewell(onFinished: () -> Unit) = SpaceType {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            PodiumText("Goodbye", PodiumTheme.type.title, Color.White, fontSize = 34.sp, textAlign = TextAlign.Center)
+            PodiumText("إلى اللقاء", PodiumTheme.type.title, Color.White, fontSize = 34.sp, textAlign = TextAlign.Center)
             Spacer(Modifier.height(8.dp))
-            PodiumText("Your music has stopped. See you soon.", PodiumTheme.type.caption, CarbonColors.labelSecondary, textAlign = TextAlign.Center)
+            PodiumText("توقفت موسيقاك. نراك قريبًا.", PodiumTheme.type.caption, CarbonColors.labelSecondary, textAlign = TextAlign.Center)
         }
     }
 }

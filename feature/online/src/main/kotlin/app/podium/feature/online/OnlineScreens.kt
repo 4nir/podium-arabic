@@ -74,20 +74,20 @@ fun OnlineMenuScreen(repository: OnlineRepository, actions: OnlineActions, navig
     val trendingArt = trending.flatMap { shelfCovers(it) }.distinct().take(10)
     val account = current.account
     val entries = buildList {
-        if (current.canBrowse) add(OnlineEntry("Home", MenuPreview.Carousel(trendingArt)) { navigate(OnlinePlace.Home) })
-        if (current.canBrowse && current.canExplore) add(OnlineEntry("Explore", MenuPreview.Artwork(trending.drop(1).flatMap { shelfCovers(it) }.distinct().take(8))) { navigate(OnlinePlace.Explore) })
-        if (current.canSearch) add(OnlineEntry("Search", MenuPreview.Instrument, leading = PodiumSymbol.Search) { navigate(OnlinePlace.Search) })
-        add(OnlineEntry("Library", if (liked.isEmpty()) MenuPreview.None else MenuPreview.Artwork(covers(liked)), value = playlists.size.takeIf { it > 0 && !current.canLibrary }?.toString()) { navigate(OnlinePlace.Library) })
-        if (current.canRecommend) add(OnlineEntry("Radio", MenuPreview.Carousel(covers(recent).ifEmpty { trendingArt.reversed() })) { navigate(OnlinePlace.Radio) })
-        if (current.canLiveRadio) add(OnlineEntry("Live radio", MenuPreview.Instrument) { navigate(OnlinePlace.LiveRadio) })
-        add(OnlineEntry("History", if (recent.isEmpty()) MenuPreview.None else MenuPreview.Artwork(covers(recent))) { navigate(OnlinePlace.History) })
+        if (current.canBrowse) add(OnlineEntry("الرئيسية", MenuPreview.Carousel(trendingArt)) { navigate(OnlinePlace.Home) })
+        if (current.canBrowse && current.canExplore) add(OnlineEntry("استكشاف", MenuPreview.Artwork(trending.drop(1).flatMap { shelfCovers(it) }.distinct().take(8))) { navigate(OnlinePlace.Explore) })
+        if (current.canSearch) add(OnlineEntry("بحث", MenuPreview.Instrument, leading = PodiumSymbol.Search) { navigate(OnlinePlace.Search) })
+        add(OnlineEntry("المكتبة", if (liked.isEmpty()) MenuPreview.None else MenuPreview.Artwork(covers(liked)), value = playlists.size.takeIf { it > 0 && !current.canLibrary }?.toString()) { navigate(OnlinePlace.Library) })
+        if (current.canRecommend) add(OnlineEntry("راديو", MenuPreview.Carousel(covers(recent).ifEmpty { trendingArt.reversed() })) { navigate(OnlinePlace.Radio) })
+        if (current.canLiveRadio) add(OnlineEntry("بث مباشر", MenuPreview.Instrument) { navigate(OnlinePlace.LiveRadio) })
+        add(OnlineEntry("السجل", if (recent.isEmpty()) MenuPreview.None else MenuPreview.Artwork(covers(recent))) { navigate(OnlinePlace.History) })
         if (account != null && !account.signedIn) {
             add(
                 OnlineEntry(
                     when (account.state) {
-                        AccountState.EXPIRED -> "Sign in again"
-                        AccountState.SIGNING_IN -> "Signing in"
-                        else -> "Sign in"
+                        AccountState.EXPIRED -> "سجّل الدخول مجددًا"
+                        AccountState.SIGNING_IN -> "جارٍ تسجيل الدخول"
+                        else -> "تسجيل الدخول"
                     },
                     MenuPreview.None,
                     leading = PodiumSymbol.Person,
@@ -123,9 +123,9 @@ fun OnlineHomeScreen(repository: OnlineRepository, navigate: (OnlinePlace) -> Un
                         },
                     )
                 }
-                if (recent.isNotEmpty()) add(OnlineEntry("Recently played", MenuPreview.Artwork(covers(recent))) { navigate(OnlinePlace.Recent) })
-                if (liked.isNotEmpty()) add(OnlineEntry("Your liked songs", MenuPreview.Artwork(covers(liked))) { navigate(OnlinePlace.Liked) })
-                add(OnlineEntry("Your playlists", MenuPreview.None) { navigate(OnlinePlace.Playlists) })
+                if (recent.isNotEmpty()) add(OnlineEntry("شُغّلت مؤخرًا", MenuPreview.Artwork(covers(recent))) { navigate(OnlinePlace.Recent) })
+                if (liked.isNotEmpty()) add(OnlineEntry("أغانيك المعجب بها", MenuPreview.Artwork(covers(liked))) { navigate(OnlinePlace.Liked) })
+                add(OnlineEntry("قوائمك", MenuPreview.None) { navigate(OnlinePlace.Playlists) })
             }
             OnlinePaperMenu(entries, "online-home")
         }
@@ -218,7 +218,7 @@ fun OnlineGenreScreen(genre: String, repository: OnlineRepository, actions: Onli
         is Remote.Failed -> OnlineMessage(s.error)
         is Remote.Ready -> OnlineTrackList(
             tracks, "genre:$genre", genre, repository, actions, navigate,
-            lead = if (status?.canRecommend == true) listOf(Lead("$genre radio", PodiumSymbol.PlaylistPlay) { actions.startGenreRadio(genre) }) else emptyList(),
+            lead = if (status?.canRecommend == true) listOf(Lead("$genre راديو", PodiumSymbol.PlaylistPlay) { actions.startGenreRadio(genre) }) else emptyList(),
             onNearEnd = loadMore, exhausted = exhausted,
         )
     }
@@ -231,12 +231,12 @@ fun OnlineLikedScreen(repository: OnlineRepository, actions: OnlineActions, navi
     val liked by repository.likedTracks.collectAsStateWithLifecycle(initialValue = null)
     val songs = liked ?: return
     if (songs.isEmpty()) {
-        CenteredMessage(PodiumSymbol.Favorite, "No liked songs yet", "Hold Center on an online song and choose Like.")
+        CenteredMessage(PodiumSymbol.Favorite, "لا أغاني معجب بها بعد", "اضغط مطوّلًا على أغنية أونلاين واختر إعجاب.")
         return
     }
     OnlineTrackList(
-        songs, "online-liked", "Liked songs", repository, actions, navigate,
-        lead = listOf(Lead("Shuffle", PodiumSymbol.Shuffle) { actions.shuffle(songs, "Liked songs") }),
+        songs, "online-liked", "الأغاني المعجب بها", repository, actions, navigate,
+        lead = listOf(Lead("خلط", PodiumSymbol.Shuffle) { actions.shuffle(songs, "الأغاني المعجب بها") }),
     )
 }
 
@@ -245,20 +245,20 @@ fun OnlineHistoryScreen(repository: OnlineRepository, actions: OnlineActions, na
     val recent by repository.recentlyPlayed.collectAsStateWithLifecycle(initialValue = null)
     val songs = recent ?: return
     if (songs.isEmpty()) {
-        CenteredMessage(PodiumSymbol.Queue, "Nothing played yet", "Online songs Podium plays appear here, newest first.")
+        CenteredMessage(PodiumSymbol.Queue, "لم يُشغّل شيء بعد", "أغاني أونلاين التي يشغّلها Podium تظهر هنا، الأحدث أولًا.")
         return
     }
     val overlayHost = overlay()
     OnlineTrackList(
-        songs, "online-history", "Played on Podium", repository, actions, navigate,
+        songs, "online-history", "شُغّلت على Podium", repository, actions, navigate,
         lead = listOf(
-            Lead("Clear history", null) {
+            Lead("مسح السجل", null) {
                 overlayHost.show(
                     app.podium.core.designsystem.component.MenuSpec(
-                        "Clear what Podium played?",
+                        "مسح ما شغّله Podium؟",
                         listOf(
-                            app.podium.core.designsystem.component.MenuAction("Clear history") { repository.clearHistory() },
-                            app.podium.core.designsystem.component.MenuAction("Keep it") {},
+                            app.podium.core.designsystem.component.MenuAction("مسح السجل") { repository.clearHistory() },
+                            app.podium.core.designsystem.component.MenuAction("الإبقاء عليها") {},
                         ),
                     ),
                 )
@@ -275,12 +275,12 @@ fun OnlineRadioScreen(repository: OnlineRepository, actions: OnlineActions) {
     val genres = rememberRemote(Unit) { repository.genres() }
     val entries = buildList {
         // Two songs may share a title (a song and its video): each entry is keyed by its song.
-        nowPlaying?.let { t -> add(OnlineEntry("From ${t.title}", MenuPreview.Artwork(listOfNotNull(t.artwork?.uri)), chevron = false, key = "radio:${t.id.value}") { actions.startRadio(t) }) }
+        nowPlaying?.let { t -> add(OnlineEntry("من ${t.title}", MenuPreview.Artwork(listOfNotNull(t.artwork?.uri)), chevron = false, key = "radio:${t.id.value}") { actions.startRadio(t) }) }
         recent.filter { it.id != nowPlaying?.id }.distinctBy { it.id }.take(6).forEach { t ->
-            add(OnlineEntry("From ${t.title}", MenuPreview.Artwork(listOfNotNull(t.artwork?.uri)), chevron = false, key = "radio:${t.id.value}") { actions.startRadio(t) })
+            add(OnlineEntry("من ${t.title}", MenuPreview.Artwork(listOfNotNull(t.artwork?.uri)), chevron = false, key = "radio:${t.id.value}") { actions.startRadio(t) })
         }
         (genres as? Remote.Ready)?.value?.take(10)?.forEach { g ->
-            add(OnlineEntry("$g radio", MenuPreview.None, chevron = false) { actions.startGenreRadio(g) })
+            add(OnlineEntry("$g راديو", MenuPreview.None, chevron = false) { actions.startGenreRadio(g) })
         }
     }
     if (entries.isEmpty()) {
@@ -312,9 +312,9 @@ fun OnlineLiveGenreScreen(genre: String, repository: OnlineRepository, actions: 
         Remote.Loading -> LoadingScreen()
         is Remote.Failed -> OnlineMessage(stations.error)
         is Remote.Ready -> if (stations.value.isEmpty()) {
-            CenteredMessage(PodiumSymbol.Note, "No stations live", "Nothing in $genre is live right now. Try another genre, or come back later.")
+            CenteredMessage(PodiumSymbol.Note, "لا محطات مباشرة", "لا شيء في $genre مباشر الآن. جرّب نوعًا آخر، أو عد لاحقًا.")
         } else {
-            OnlineTrackList(stations.value, "live:$genre", "$genre live radio", repository, actions, navigate)
+            OnlineTrackList(stations.value, "live:$genre", "بث مباشر $genre", repository, actions, navigate)
         }
     }
 }

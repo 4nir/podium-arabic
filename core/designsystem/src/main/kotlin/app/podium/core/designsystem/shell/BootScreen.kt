@@ -198,7 +198,7 @@ fun BootScreen(reveal: BootReveal, onChime: () -> Unit, onFinished: () -> Unit, 
         fade = { reveal.fade },
         modifier = modifier
             .fillMaxSize()
-            .semantics { contentDescription = "Starting Podium" }
+            .semantics { contentDescription = "جارٍ بدء Podium" }
             // Nothing beneath is touched while Podium starts.
             .pointerInput(Unit) {
                 awaitEachGesture {

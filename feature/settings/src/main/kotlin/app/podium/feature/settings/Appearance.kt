@@ -60,13 +60,13 @@ import kotlin.math.roundToInt
 
 /** A 0–1 level in Appearance, edited with the Wheel and previewed live ([LevelScreen]). */
 enum class AppearanceLevel(val label: String, val step: Float) {
-    Grain("Grain", 0.04f),
-    GlitterAmount("Glitter amount", 0.05f),
-    GlitterGlow("Glitter glow", 0.05f),
-    GlitterDensity("Glitter density", 0.05f),
-    GlitterSize("Glitter size", 0.05f),
-    GlitterOpacity("Glitter opacity", 0.05f),
-    BackgroundOpacity("Background opacity", 0.05f),
+    Grain("التحبّب", 0.04f),
+    GlitterAmount("مقدار اللمعان", 0.05f),
+    GlitterGlow("توهّج اللمعان", 0.05f),
+    GlitterDensity("كثافة اللمعان", 0.05f),
+    GlitterSize("حجم اللمعان", 0.05f),
+    GlitterOpacity("شفافية اللمعان", 0.05f),
+    BackgroundOpacity("شفافية الخلفية", 0.05f),
     ;
 
     fun read(a: DeviceAppearance): Float = when (this) {
@@ -94,14 +94,14 @@ enum class AppearanceLevel(val label: String, val step: Float) {
 
     /** Why this level can't be adjusted right now (title, next step), or null when it can. */
     fun unavailable(a: DeviceAppearance): Pair<String, String>? = when (this) {
-        Grain -> if (a.isGlass) "Grain needs a solid finish" to "Choose a finish other than Glass, then come back here." else null
+        Grain -> if (a.isGlass) "التحبّب يحتاج طلاءً صلبًا" to "اختر طلاءً غير الزجاج، ثم عد إلى هنا." else null
         GlitterAmount, GlitterGlow, GlitterDensity, GlitterSize, GlitterOpacity -> when {
-            a.isGlass -> "Glitter needs a solid finish" to "Choose a finish other than Glass, then come back here."
-            !a.glitter.enabled -> "Glitter is off" to "Turn Glitter on in Device body, then come back here."
+            a.isGlass -> "اللمعان يحتاج طلاءً صلبًا" to "اختر طلاءً غير الزجاج، ثم عد إلى هنا."
+            !a.glitter.enabled -> "اللمعان مغلق" to "شغّل اللمعان من جسم الجهاز، ثم عد إلى هنا."
             else -> null
         }
         BackgroundOpacity -> if (a.screen.backgroundFor(a.display) != DisplayBackground.IMAGE) {
-            "No background picture" to "Choose Image under Background first."
+            "لا صورة خلفية" to "اختر صورة من الخلفية أولًا."
         } else null
     }
 }
@@ -141,8 +141,8 @@ fun AppearanceScreen(repository: DeviceSettingsRepository, onDeviceBody: () -> U
     ) { row, _, focused ->
         when (row) {
             // The glimpse beyond the arc shows each half; the paper column is too narrow for summaries.
-            AppearanceRow.DeviceBody -> MenuRow("Device body", focused)
-            AppearanceRow.VirtualDisplay -> MenuRow("Virtual display", focused)
+            AppearanceRow.DeviceBody -> MenuRow("جسم الجهاز", focused)
+            AppearanceRow.VirtualDisplay -> MenuRow("الشاشة الافتراضية", focused)
         }
     }
 }
@@ -203,39 +203,39 @@ fun DeviceBodyScreen(
     ) { row, _, focused ->
         when (row) {
             BodyRow.Finish -> MenuRow(
-                "Finish",
+                "الطلاء",
                 focused,
                 // Carbon comes in blackened steel (D-101); Bone and Custom in matte black hardware (D-29).
                 value = when {
-                    appearance.display == DisplayTheme.CARBON -> "Blackened steel"
-                    industrial -> "Matte black"
+                    appearance.display == DisplayTheme.CARBON -> "فولاذ مسوّد"
+                    industrial -> "أسود مطفي"
                     else -> appearance.preset.label
                 },
                 enabled = !industrial,
                 showChevron = !industrial,
             )
             BodyRow.CustomColor -> MenuRow(
-                "Custom color",
+                "لون مخصص",
                 focused,
                 leadingContent = { Swatch(Color(appearance.customArgb)) },
                 enabled = !industrial,
                 showChevron = !industrial,
             )
-            BodyRow.Grain -> MenuRow("Grain", focused, value = if (solid) percent(appearance.grain) else "Solid finishes only", enabled = solid, showChevron = solid)
+            BodyRow.Grain -> MenuRow("التحبّب", focused, value = if (solid) percent(appearance.grain) else "للطلاءات الصلبة فقط", enabled = solid, showChevron = solid)
             BodyRow.Glitter -> MenuRow(
-                "Glitter",
+                "اللمعان",
                 focused,
-                value = if (!solid) "Solid finishes only" else if (appearance.glitter.enabled) "On" else "Off",
+                value = if (!solid) "للطلاءات الصلبة فقط" else if (appearance.glitter.enabled) "مفتوح" else "مغلق",
                 enabled = solid,
                 showChevron = false,
             )
-            BodyRow.GlitterAmount -> MenuRow("Glitter amount", focused, value = percent(appearance.glitter.amount), enabled = glitterOn, showChevron = glitterOn)
-            BodyRow.GlitterGlow -> MenuRow("Glitter glow", focused, value = percent(appearance.glitter.glow), enabled = glitterOn, showChevron = glitterOn)
+            BodyRow.GlitterAmount -> MenuRow("مقدار اللمعان", focused, value = percent(appearance.glitter.amount), enabled = glitterOn, showChevron = glitterOn)
+            BodyRow.GlitterGlow -> MenuRow("توهّج اللمعان", focused, value = percent(appearance.glitter.glow), enabled = glitterOn, showChevron = glitterOn)
             // The light on the flakes follows the phone's tilt (motion sensors), or stays put.
-            BodyRow.GlitterTilt -> MenuRow("Follow tilt", focused, value = if (appearance.glitter.tilt) "On" else "Off", enabled = glitterOn, showChevron = false)
-            BodyRow.GlitterDensity -> MenuRow("Glitter density", focused, value = percent(appearance.glitter.density), enabled = glitterOn, showChevron = glitterOn)
-            BodyRow.GlitterSize -> MenuRow("Glitter size", focused, value = percent(appearance.glitter.size), enabled = glitterOn, showChevron = glitterOn)
-            BodyRow.GlitterOpacity -> MenuRow("Glitter opacity", focused, value = percent(appearance.glitter.opacity), enabled = glitterOn, showChevron = glitterOn)
+            BodyRow.GlitterTilt -> MenuRow("يتبع الإمالة", focused, value = if (appearance.glitter.tilt) "مفتوح" else "مغلق", enabled = glitterOn, showChevron = false)
+            BodyRow.GlitterDensity -> MenuRow("كثافة اللمعان", focused, value = percent(appearance.glitter.density), enabled = glitterOn, showChevron = glitterOn)
+            BodyRow.GlitterSize -> MenuRow("حجم اللمعان", focused, value = percent(appearance.glitter.size), enabled = glitterOn, showChevron = glitterOn)
+            BodyRow.GlitterOpacity -> MenuRow("شفافية اللمعان", focused, value = percent(appearance.glitter.opacity), enabled = glitterOn, showChevron = glitterOn)
         }
     }
 }
@@ -284,7 +284,7 @@ fun VirtualDisplayScreen(
             DisplayRow.LyricsBackground -> {
                 overlay.show(
                     app.podium.core.designsystem.component.MenuSpec(
-                        "Lyrics background: ${screen.lyricsBackground.label}",
+                        "خلفية الكلمات: ${screen.lyricsBackground.label}",
                         app.podium.core.designsystem.theme.LyricsBackground.entries.map { choice ->
                             app.podium.core.designsystem.component.MenuAction(lyricsBackgroundChoice(choice)) {
                                 val current = repository.appearance.value
@@ -321,20 +321,20 @@ fun VirtualDisplayScreen(
         modifier = Modifier.fillMaxSize(),
     ) { row, _, focused ->
         when (row) {
-            DisplayRow.Theme -> MenuRow("Theme", focused, value = appearance.display.label)
-            DisplayRow.Font -> MenuRow("Font", focused, value = screen.font.label)
-            DisplayRow.LyricsFont -> MenuRow("Lyrics font", focused, value = screen.lyricsFont.label)
-            DisplayRow.LyricsTheme -> MenuRow("Lyrics theme", focused, value = screen.lyricsTheme.label)
-            DisplayRow.LyricsBackground -> MenuRow("Lyrics background", focused, value = screen.lyricsBackground.label, showChevron = false)
+            DisplayRow.Theme -> MenuRow("السمة", focused, value = appearance.display.label)
+            DisplayRow.Font -> MenuRow("الخط", focused, value = screen.font.label)
+            DisplayRow.LyricsFont -> MenuRow("خط الكلمات", focused, value = screen.lyricsFont.label)
+            DisplayRow.LyricsTheme -> MenuRow("سمة الكلمات", focused, value = screen.lyricsTheme.label)
+            DisplayRow.LyricsBackground -> MenuRow("خلفية الكلمات", focused, value = screen.lyricsBackground.label, showChevron = false)
             DisplayRow.Background -> MenuRow(
-                "Background",
+                "الخلفية",
                 focused,
-                value = if (shown == DisplayBackground.IMAGE && imageStatus == BackgroundImageStatus.UNAVAILABLE) "Unavailable" else shown.label,
+                value = if (shown == DisplayBackground.IMAGE && imageStatus == BackgroundImageStatus.UNAVAILABLE) "غير متاح" else shown.label,
             )
-            DisplayRow.BackgroundColor -> MenuRow("Background color", focused, leadingContent = { Swatch(Color(screen.solidArgb)) })
-            DisplayRow.BackgroundOpacity -> MenuRow("Background opacity", focused, value = percent(screen.imageOpacity))
-            DisplayRow.NoBackground -> MenuRow("Backgrounds come with Glass and Custom", focused, enabled = false, showChevron = false)
-            DisplayRow.TextContrast -> MenuRow("Contrast", focused, value = screen.contrast.label, showChevron = false)
+            DisplayRow.BackgroundColor -> MenuRow("لون الخلفية", focused, leadingContent = { Swatch(Color(screen.solidArgb)) })
+            DisplayRow.BackgroundOpacity -> MenuRow("شفافية الخلفية", focused, value = percent(screen.imageOpacity))
+            DisplayRow.NoBackground -> MenuRow("الخلفيات متاحة مع الزجاج والمخصص", focused, enabled = false, showChevron = false)
+            DisplayRow.TextContrast -> MenuRow("التباين", focused, value = screen.contrast.label, showChevron = false)
         }
     }
 }
@@ -489,22 +489,22 @@ fun BackgroundScreen(repository: DeviceSettingsRepository, imageStatus: Backgrou
         modifier = Modifier.fillMaxSize(),
     ) { row, _, focused ->
         when (row) {
-            BackgroundRow.None -> MenuRow("None", focused, selected = screen.background == DisplayBackground.NONE, showChevron = false)
+            BackgroundRow.None -> MenuRow("بلا", focused, selected = screen.background == DisplayBackground.NONE, showChevron = false)
             BackgroundRow.Solid -> MenuRow(
-                "Solid",
+                "لون صلب",
                 focused,
                 leadingContent = { Swatch(Color(screen.solidArgb)) },
                 selected = screen.background == DisplayBackground.SOLID,
                 showChevron = false,
             )
             BackgroundRow.Image -> MenuRow(
-                if (hasImage) "Picture" else "Choose a picture",
+                if (hasImage) "صورة" else "اختر صورة",
                 focused,
-                value = if (hasImage && imageStatus == BackgroundImageStatus.UNAVAILABLE) "Unavailable" else null,
+                value = if (hasImage && imageStatus == BackgroundImageStatus.UNAVAILABLE) "غير متاح" else null,
                 selected = hasImage && screen.background == DisplayBackground.IMAGE,
                 showChevron = !hasImage,
             )
-            BackgroundRow.ChooseImage -> MenuRow("Choose another picture", focused)
+            BackgroundRow.ChooseImage -> MenuRow("اختر صورة أخرى", focused)
         }
     }
 }
@@ -571,7 +571,7 @@ fun LevelScreen(repository: DeviceSettingsRepository, level: AppearanceLevel) {
         ProgressBar({ value }, running = false, emphasized = true)
         Spacer(Modifier.height(Spacing.l))
         PodiumText(
-            "Turn the wheel to adjust. Press the center to keep it.",
+            "أدر العجلة للضبط. اضغط الوسط للحفظ.",
             type.footnote,
             colors.labelSecondary,
             maxLines = 2,
@@ -584,7 +584,7 @@ internal fun percent(value: Float) = "${(value * 100).roundToInt()}%"
 
 /** A choice in the lyrics background menu (D-100). */
 private fun lyricsBackgroundChoice(choice: app.podium.core.designsystem.theme.LyricsBackground): String = when (choice) {
-    app.podium.core.designsystem.theme.LyricsBackground.AUTOMATIC -> "Automatic: turns with each line"
-    app.podium.core.designsystem.theme.LyricsBackground.BLACK -> "Always black"
-    app.podium.core.designsystem.theme.LyricsBackground.WHITE -> "Always white"
+    app.podium.core.designsystem.theme.LyricsBackground.AUTOMATIC -> "تلقائي: يتغيّر مع كل سطر"
+    app.podium.core.designsystem.theme.LyricsBackground.BLACK -> "أسود دائمًا"
+    app.podium.core.designsystem.theme.LyricsBackground.WHITE -> "أبيض دائمًا"
 }

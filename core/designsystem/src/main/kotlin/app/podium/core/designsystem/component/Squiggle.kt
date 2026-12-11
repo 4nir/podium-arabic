@@ -116,7 +116,7 @@ fun SquiggleProgress(
             .fillMaxWidth()
             .height(height)
             .semantics {
-                contentDescription = "Song position"
+                contentDescription = "موضع الأغنية"
                 progressBarRangeInfo = ProgressBarRangeInfo(progress().coerceIn(0f, 1f), 0f..1f)
                 if (seekable) setProgress { target ->
                     seek(target.coerceIn(0f, 1f))

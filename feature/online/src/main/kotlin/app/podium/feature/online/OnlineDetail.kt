@@ -60,20 +60,20 @@ fun OnlineArtistScreen(place: OnlinePlace.Artist, repository: OnlineRepository, 
             if (canRelate) add(ArtistRow.Radio)
             if (songs.isNotEmpty()) add(ArtistRow.PlayAll)
             if (d.tracks.isNotEmpty()) {
-                add(ArtistRow.Section("Popular"))
+                add(ArtistRow.Section("الأشهر"))
                 d.tracks.take(10).forEachIndexed { i, t -> add(ArtistRow.Song(t, i)) }
             }
             if (d.albums.isNotEmpty()) {
-                add(ArtistRow.Section("Albums and EPs"))
+                add(ArtistRow.Section("ألبومات وإصدارات"))
                 d.albums.forEach { add(ArtistRow.Album(it)) }
             }
             if (d.playlists.isNotEmpty()) {
-                add(ArtistRow.Section("Playlists"))
+                add(ArtistRow.Section("قوائم التشغيل"))
                 d.playlists.forEach { add(ArtistRow.Playlist(it)) }
             }
             val rel = (related as? Remote.Ready)?.value.orEmpty()
             if (rel.isNotEmpty()) {
-                add(ArtistRow.Section("Related artists"))
+                add(ArtistRow.Section("فنانون مشابهون"))
                 rel.forEach { add(ArtistRow.Related(it)) }
             }
         }
@@ -140,15 +140,15 @@ fun OnlineArtistScreen(place: OnlinePlace.Artist, repository: OnlineRepository, 
             ArtistRow.Header -> DetailHeader(
                 artist.artwork?.uri,
                 artist.name,
-                artist.trackCount?.let { if (it == 1) "1 song" else "$it songs" } ?: "Artist",
+                artist.trackCount?.let { if (it == 1) "أغنية واحدة" else "$it أغنية" } ?: "فنان",
                 emptyList(),
                 round = true,
             )
-            ArtistRow.Radio -> MenuRow("${artist.name} radio", focused, leading = PodiumSymbol.PlaylistPlay, showChevron = false)
-            ArtistRow.PlayAll -> MenuRow("Play popular songs", focused, leading = PodiumSymbol.Play, showChevron = false)
+            ArtistRow.Radio -> MenuRow("${artist.name} راديو", focused, leading = PodiumSymbol.PlaylistPlay, showChevron = false)
+            ArtistRow.PlayAll -> MenuRow("تشغيل الأشهر", focused, leading = PodiumSymbol.Play, showChevron = false)
             is ArtistRow.Section -> SectionLabel(row.title)
             is ArtistRow.Song -> OnlineTrackRow(row.track, focused, liked = row.track.id in likedIds)
-            is ArtistRow.Album -> TrackRow(row.album.title, row.album.year?.toString() ?: "Album", focused, row.album.artwork?.uri, trailing = row.album.trackCount?.toString())
+            is ArtistRow.Album -> TrackRow(row.album.title, row.album.year?.toString() ?: "ألبوم", focused, row.album.artwork?.uri, trailing = row.album.trackCount?.toString())
             is ArtistRow.Playlist -> TrackRow(row.playlist.title, row.playlist.ownerName, focused, row.playlist.artwork?.uri, trailing = row.playlist.trackCount?.toString())
             is ArtistRow.Related -> OnlineArtistRow(row.artist, focused)
         }
@@ -246,15 +246,15 @@ fun OnlineCollectionScreen(place: OnlinePlace.Collection, repository: OnlineRepo
                 summary.title,
                 summary.ownerName,
                 listOfNotNull(
-                    summary.trackCount?.let { if (it == 1) "1 song" else "$it songs" },
+                    summary.trackCount?.let { if (it == 1) "أغنية واحدة" else "$it أغنية" },
                     summary.year?.toString(),
-                    if (summary.isAlbum) "Album" else "Playlist",
+                    if (summary.isAlbum) "ألبوم" else "قائمة تشغيل",
                 ),
             )
             is CollectionRow.Artist -> MenuRow(row.name, focused, leading = PodiumSymbol.Person)
-            CollectionRow.Play -> MenuRow("Play", focused, leading = PodiumSymbol.Play, showChevron = false)
-            CollectionRow.Shuffle -> MenuRow("Shuffle", focused, leading = PodiumSymbol.Shuffle, showChevron = false)
-            CollectionRow.Save -> MenuRow("Add all to a playlist", focused, leading = PodiumSymbol.Queue, showChevron = false)
+            CollectionRow.Play -> MenuRow("تشغيل", focused, leading = PodiumSymbol.Play, showChevron = false)
+            CollectionRow.Shuffle -> MenuRow("خلط", focused, leading = PodiumSymbol.Shuffle, showChevron = false)
+            CollectionRow.Save -> MenuRow("إضافة الكل إلى قائمة تشغيل", focused, leading = PodiumSymbol.Queue, showChevron = false)
             is CollectionRow.Song -> OnlineTrackRow(row.track, focused, liked = row.track.id in likedIds)
         }
     }

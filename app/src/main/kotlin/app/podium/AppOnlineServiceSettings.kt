@@ -62,7 +62,7 @@ class AppOnlineServiceSettings(private val graph: AppGraph) : OnlineServiceSetti
         OnlineServiceState(
             name = s.descriptor.displayName,
             enabled = s.enabled,
-            basisNote = if (s.descriptor.basis == Basis.UNOFFICIAL_API) "Unofficial — may stop working" else null,
+            basisNote = if (s.descriptor.basis == Basis.UNOFFICIAL_API) "غير رسمي — قد يتوقف" else null,
             account = when (val a = s.authenticationState) {
                 AuthState.NotRequired -> ServiceAccount.NotOffered
                 AuthState.SignedOut, is AuthState.Rejected -> ServiceAccount.SignedOut
@@ -121,10 +121,10 @@ class AppOnlineServiceSettings(private val graph: AppGraph) : OnlineServiceSetti
 
     /** Why the account's channels couldn't be listed, and what to do next. */
     private fun listProblem(error: PodiumError): String = when (error) {
-        PodiumError.Offline, is PodiumError.Network -> "Couldn't reach the service to list your channels. Check the connection, then come back."
-        is PodiumError.RateLimited -> "The service asked Podium to wait. Come back in a minute to see your channels."
-        is PodiumError.AuthExpired, is PodiumError.AuthRequired -> "The service wouldn't list your channels. Sign in again from Account, then come back."
-        else -> "Couldn't list your channels just now. Come back in a moment."
+        PodiumError.Offline, is PodiumError.Network -> "تعذّر الوصول إلى الخدمة لعرض قنواتك. تحقق من الاتصال، ثم عد."
+        is PodiumError.RateLimited -> "طلبت الخدمة من Podium الانتظار. عد بعد دقيقة لرؤية قنواتك."
+        is PodiumError.AuthExpired, is PodiumError.AuthRequired -> "لم تعرض الخدمة قنواتك. سجّل الدخول مجددًا من الحساب، ثم عد."
+        else -> "تعذّر عرض قنواتك الآن. عد بعد قليل."
     }
 
     override fun selectChannel(id: String) {
@@ -141,10 +141,10 @@ class AppOnlineServiceSettings(private val graph: AppGraph) : OnlineServiceSetti
 
     /** Why a switch to [name] didn't happen, and what to do next. */
     private fun channelProblem(error: PodiumError, name: String, stayingOn: String?): String = when (error) {
-        PodiumError.Offline, is PodiumError.Network -> "Couldn't reach the service to switch to $name. Check the connection, then try again."
-        is PodiumError.Unsupported -> "$name didn't answer as itself, so Podium stayed on ${stayingOn ?: "the current channel"}. Try again later."
-        is PodiumError.RateLimited -> "The service asked Podium to wait. Try $name again in a minute."
-        else -> "Couldn't switch to $name. Try again in a moment."
+        PodiumError.Offline, is PodiumError.Network -> "تعذّر الوصول إلى الخدمة للتبديل إلى $name. تحقق من الاتصال، ثم حاول مجددًا."
+        is PodiumError.Unsupported -> "$name لم يجب بنفسه، لذلك بقي Podium على ${stayingOn ?: "القناة الحالية"}. Try again later."
+        is PodiumError.RateLimited -> "طلبت الخدمة من Podium الانتظار. جرّب $name بعد دقيقة."
+        else -> "تعذّر التبديل إلى $name. حاول بعد قليل."
     }
 
     private fun start(intent: Intent) {

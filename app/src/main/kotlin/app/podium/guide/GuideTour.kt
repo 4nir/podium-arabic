@@ -104,7 +104,7 @@ private fun TourScreen(step: GuideStep, guide: GuideState, palette: ShellPalette
                 if (step.isCheckpoint) {
                     Checkpoints(step, guide.passed, Modifier.weight(1f))
                     Spacer(Modifier.width(Spacing.m))
-                    SmallKey("Skip", guide::skip)
+                    SmallKey("تخطّي", guide::skip)
                 }
             }
             ModelStage(step, palette, onPass = { guide.pass(step) }, modifier = Modifier.weight(1f).fillMaxWidth())
@@ -129,18 +129,18 @@ private fun TourScreen(step: GuideStep, guide: GuideState, palette: ShellPalette
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CheckMark(ink.labelPrimary)
                         Spacer(Modifier.width(Spacing.s))
-                        PodiumText("You've got it", PodiumTheme.type.rowSecondary, ink.labelPrimary)
+                        PodiumText("أتقنتها", PodiumTheme.type.rowSecondary, ink.labelPrimary)
                     }
                 }
             }
             if (step == GuideStep.WELCOME) {
-                PanelButton("Show me around", guide::begin)
+                PanelButton("عرّفني عليه", guide::begin)
                 Spacer(Modifier.height(Spacing.s))
-                PanelButton("Skip", guide::skip, emphasized = false)
+                PanelButton("تخطّي", guide::skip, emphasized = false)
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    if (step.ordinal > 1) PanelButton("Back", guide::back, Modifier.weight(1f), emphasized = false)
-                    PanelButton(if (step == GuideStep.entries.last()) "Start using Podium" else "Next", guide::next, Modifier.weight(1.6f))
+                    if (step.ordinal > 1) PanelButton("رجوع", guide::back, Modifier.weight(1f), emphasized = false)
+                    PanelButton(if (step == GuideStep.entries.last()) "ابدأ استخدام Podium" else "التالي", guide::next, Modifier.weight(1.6f))
                 }
             }
         }

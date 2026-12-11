@@ -40,46 +40,46 @@ class GuideStore(private val prefs: SharedPreferences) {
  */
 enum class GuideStep(val title: String, val line: String, val demo: String) {
     WELCOME(
-        "Welcome to Podium",
-        "A music player you hold like the real thing. Here's how it works, in six short steps.",
-        "A model of your Podium.",
+        "مرحبًا بك في Podium",
+        "مشغّل موسيقى تحمله كأنه جهاز حقيقي. هكذا يعمل، في ست خطوات قصيرة.",
+        "نموذج من Podium الخاص بك.",
     ),
     TURN(
-        "Turn the Wheel",
-        "Slide a finger around the Wheel to move through a menu. Try it on the model.",
-        "A finger slides around the Wheel and the lit row moves down the menu.",
+        "أدر العجلة",
+        "حرّك إصبعك حول العجلة للتنقل في القائمة. جرّبها على النموذج.",
+        "إصبع يتحرك حول العجلة والسطر المضيء ينزل في القائمة.",
     ),
     CENTER(
-        "Press the center",
-        "The center button chooses what's lit. Give it a press.",
-        "A finger presses the center button and the next menu slides in.",
+        "اضغط الوسط",
+        "زر الوسط يختار ما هو مضيء. اضغطه مرة.",
+        "إصبع يضغط زر الوسط والقائمة التالية تنزلق.",
     ),
     MENU(
-        "Press Menu to go back",
-        "Menu takes you back a step. Hold it to go all the way Home.",
-        "A finger presses Menu at the top of the Wheel and the menu slides back.",
+        "اضغط القائمة للرجوع",
+        "القائمة ترجعك خطوة. اضغطها مطوّلًا للوصول إلى الرئيسية.",
+        "إصبع يضغط القائمة أعلى العجلة والقائمة ترجع.",
     ),
     PLAY(
-        "Play and pause",
-        "The bottom of the Wheel plays or pauses. The arrows skip, and hold them to scan.",
-        "A finger presses play at the bottom of the Wheel and the music starts.",
+        "التشغيل والإيقاف",
+        "أسفل العجلة يشغّل أو يوقف. الأسهم للتخطي، واضغطها مطوّلًا للمرور السريع.",
+        "إصبع يضغط التشغيل أسفل العجلة والموسيقى تبدأ.",
     ),
     PINCH(
-        "Step outside",
-        "Pinch two fingers together on your Podium to see it as an object, out in its space.",
-        "Two fingers pinch together and the Podium moves back into a starry space.",
+        "اخرج إلى الخارج",
+        "اضغط بإصبعين على Podium لتراه جسمًا، في مساحته.",
+        "إصبعان يضغطان معًا وPodium يتراجع إلى فضاء النجوم.",
     ),
     STICKERS(
-        "Make it yours",
-        "Outside, turn your pictures into stickers and stick them anywhere. Tap one to try. Help and Turn off live there too.",
-        "Beside the Podium, a page of stickers; one is tapped and flies onto the Podium.",
+        "اجعله لك",
+        "في الخارج، حوّل صورك إلى ملصقات وألصقها في أي مكان. المس واحدًا للتجربة. المساعدة والإطفاء هناك أيضًا.",
+        "بجانب Podium صفحة ملصقات؛ يُلمس أحدها فيطير إلى Podium.",
     ),
     ;
 
     val isCheckpoint: Boolean get() = this != WELCOME
 
     /** "Step 2 of 6" for the checkpoints; nothing for the welcome. */
-    val counter: String? get() = if (isCheckpoint) "Step $ordinal of $CHECKPOINTS" else null
+    val counter: String? get() = if (isCheckpoint) "الخطوة ${ordinal.filter { it.isDigit() }} من $CHECKPOINTS" else null
 
     companion object {
         val CHECKPOINTS = entries.size - 1

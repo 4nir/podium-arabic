@@ -68,7 +68,7 @@ fun ColumnScope.StickerGallery(store: StickerStore, onAdd: () -> Unit, onOpen: (
     val newestFirst = remember(stickers) { stickers.sortedByDescending { it.createdAt } }
     if (stickers.isEmpty()) {
         PodiumText(
-            "Make a sticker from any picture: Podium keeps its subject, on this phone, and you stick it anywhere on your Podium.",
+            "اصنع ملصقًا من أي صورة: يحتفظ Podium بموضوعها، على هذا الهاتف، وتلصقها في أي مكان على Podium.",
             PodiumTheme.type.caption,
             ink.labelTertiary,
             Modifier.padding(bottom = Spacing.s),
@@ -88,7 +88,7 @@ fun ColumnScope.StickerGallery(store: StickerStore, onAdd: () -> Unit, onOpen: (
     }
     if (placements.isNotEmpty()) {
         Spacer(Modifier.height(Spacing.xs))
-        PanelRow("Arrange stickers", "Move, resize, turn or take them off", onClick = onArrange)
+        PanelRow("ترتيب الملصقات", "نقل، تحجيم، تدوير أو إزالة", onClick = onArrange)
     }
 }
 
@@ -106,7 +106,7 @@ fun ColumnScope.StickerDetail(
     val placements by store.placements.collectAsStateWithLifecycle()
     val sticker = stickers.firstOrNull { it.id == stickerId }
     if (sticker == null) {
-        PodiumText("This sticker is gone.", PodiumTheme.type.caption, ink.labelTertiary)
+        PodiumText("هذا الملصق اختفى.", PodiumTheme.type.caption, ink.labelTertiary)
         return
     }
     val times = placements.count { it.stickerId == sticker.id }
@@ -123,24 +123,24 @@ fun ColumnScope.StickerDetail(
     Spacer(Modifier.height(Spacing.s))
     PodiumText(
         when (times) {
-            0 -> "Not on your Podium yet"
-            1 -> "On your Podium"
-            else -> "On your Podium $times times"
+            0 -> "ليس على Podium بعد"
+            1 -> "على Podium"
+            else -> "على Podium $times مرة"
         },
         PodiumTheme.type.caption,
         ink.labelSecondary,
         Modifier.padding(bottom = Spacing.s),
     )
-    PanelButton(if (times == 0) "Stick it on your Podium" else "Stick on another", { onStick(sticker) })
+    PanelButton(if (times == 0) "ألصقه على Podium" else "ألصق آخر", { onStick(sticker) })
     if (times > 0) {
-        PanelRow("Arrange stickers", null, onClick = onArrange)
-        PanelRow("Take it off your Podium", null, chevron = false) {
+        PanelRow("ترتيب الملصقات", null, onClick = onArrange)
+        PanelRow("أزله من Podium", null, chevron = false) {
             placements.filter { it.stickerId == sticker.id }.forEach { store.removePlacement(it.id) }
         }
     }
     PanelRow(
-        if (confirming) "Tap again to delete it" else "Delete sticker",
-        if (confirming) "It comes off your Podium too" else null,
+        if (confirming) "اضغط مرة أخرى لحذفه" else "حذف الملصق",
+        if (confirming) "سيُزال من Podium أيضًا" else null,
         tint = ink.critical,
         chevron = false,
     ) {
@@ -162,7 +162,7 @@ private fun AddTile(onAdd: () -> Unit) {
             .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onAdd)
             .semantics {
                 role = Role.Button
-                contentDescription = "Add a sticker"
+                contentDescription = "إضافة ملصق"
             },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -180,7 +180,7 @@ private fun AddTile(onAdd: () -> Unit) {
             drawLine(ink.labelPrimary, c - Offset(arm, 0f), c + Offset(arm, 0f), w, StrokeCap.Round)
             drawLine(ink.labelPrimary, c - Offset(0f, arm), c + Offset(0f, arm), w, StrokeCap.Round)
         }
-        PodiumText("Add a sticker", PodiumTheme.type.caption, ink.labelSecondary, Modifier.padding(top = 2.dp))
+        PodiumText("إضافة ملصق", PodiumTheme.type.caption, ink.labelSecondary, Modifier.padding(top = 2.dp))
     }
 }
 
@@ -193,7 +193,7 @@ private fun StickerTile(store: StickerStore, sticker: Sticker, stuck: Boolean, o
             .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onOpen)
             .semantics(mergeDescendants = true) {
                 role = Role.Button
-                contentDescription = if (stuck) "Sticker, on your Podium" else "Sticker"
+                contentDescription = if (stuck) "ملصق، على Podium" else "ملصق"
             },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

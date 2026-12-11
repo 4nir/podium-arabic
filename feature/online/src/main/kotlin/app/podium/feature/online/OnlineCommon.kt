@@ -65,15 +65,15 @@ fun <T> rememberRemote(vararg key: Any?, load: suspend () -> Outcome<T>): Remote
 @Composable
 fun OnlineMessage(error: PodiumError?) {
     val (title, message) = when (error) {
-        PodiumError.Offline -> "You're offline" to "Online music needs a connection. Music on this phone still plays."
-        is PodiumError.RateLimited -> "Too many requests" to "Wait a moment, then go back and try again."
-        is PodiumError.NotFound -> "This isn't available" to "It may have been removed. Go back and pick something else."
-        is PodiumError.PolicyDisabled -> "Online music is off" to "Turn it on in Settings. Music on this phone still plays."
-        is PodiumError.AuthRequired -> "Sign in to see this" to "Your library needs your account. Sign in from Settings."
-        is PodiumError.AuthExpired -> "Your sign-in expired" to "Sign in again from Settings. Music on this phone still plays."
-        is PodiumError.Unsupported -> "Not available here" to "Online music doesn't offer this. Go back and pick something else."
-        null -> "Online music is off" to "Turn it on in Settings. Music on this phone still plays."
-        else -> "Couldn't reach online music" to "Check your connection, then go back and try again."
+        PodiumError.Offline -> "أنت غير متصل" to "الموسيقى أونلاين تحتاج اتصالًا. موسيقى هذا الهاتف تعمل كما هي."
+        is PodiumError.RateLimited -> "طلبات كثيرة جدًا" to "انتظر قليلًا، ثم ارجع وحاول مجددًا."
+        is PodiumError.NotFound -> "هذا غير متاح" to "ربما أُزيل. ارجع واختر شيئًا آخر."
+        is PodiumError.PolicyDisabled -> "الموسيقى أونلاين مغلقة" to "شغّلها من الإعدادات. موسيقى هذا الهاتف تعمل كما هي."
+        is PodiumError.AuthRequired -> "سجّل الدخول لرؤية هذا" to "مكتبتك تحتاج حسابك. سجّل الدخول من الإعدادات."
+        is PodiumError.AuthExpired -> "انتهت صلاحية تسجيل دخولك" to "سجّل الدخول مجددًا من الإعدادات. موسيقى هذا الهاتف تعمل كما هي."
+        is PodiumError.Unsupported -> "غير متاح هنا" to "الموسيقى أونلاين لا تقدّم هذا. ارجع واختر شيئًا آخر."
+        null -> "الموسيقى أونلاين مغلقة" to "شغّلها من الإعدادات. موسيقى هذا الهاتف تعمل كما هي."
+        else -> "تعذّر الوصول إلى الموسيقى أونلاين" to "تحقق من اتصالك، ثم ارجع وحاول مجددًا."
     }
     CenteredMessage(if (error == PodiumError.Offline) PodiumSymbol.Offline else PodiumSymbol.Error, title, message)
 }
@@ -128,9 +128,9 @@ fun OnlineTrackRow(track: Track, focused: Boolean, liked: Boolean = false) {
         artworkUri = track.artwork?.uri,
         trailing = formatDuration(track.durationMs),
         note = when {
-            video && liked -> "Liked video"
-            video -> "Video"
-            liked -> "Liked"
+            video && liked -> "فيديو معجب به"
+            video -> "فيديو"
+            liked -> "معجب به"
             else -> null
         },
     )
@@ -177,16 +177,16 @@ fun showTrackMenu(
             track.title,
             buildList {
                 if (playable && track.queuesHere) {
-                    add(MenuAction("Play next") { actions.playNext(track) })
-                    add(MenuAction("Add to Up Next") { actions.addToQueue(track) })
+                    add(MenuAction("شغّلها بعدها") { actions.playNext(track) })
+                    add(MenuAction("إضافة إلى التالي") { actions.addToQueue(track) })
                 }
-                add(MenuAction(if (liked) "Remove from liked songs" else "Like") { repository.setLiked(track, !liked) })
-                add(MenuAction("Add to playlist") { showAddToPlaylist(overlay, listOf(track), repository, scope, navigate = navigate) })
-                if (canRecommend && playable) add(MenuAction("Start radio") { actions.startRadio(track) })
+                add(MenuAction(if (liked) "إزالة من المعجب بها" else "إعجاب") { repository.setLiked(track, !liked) })
+                add(MenuAction("إضافة إلى قائمة تشغيل") { showAddToPlaylist(overlay, listOf(track), repository, scope, navigate = navigate) })
+                if (canRecommend && playable) add(MenuAction("بدء راديو") { actions.startRadio(track) })
                 val album = track.album
-                if (album?.id != null) add(MenuAction("Go to album") { navigate(OnlinePlace.Collection(app.podium.core.model.PlaylistId(album.id!!.value), album.title, isAlbum = true)) })
-                artists.forEach { a -> add(MenuAction("Go to ${a.name}") { navigate(OnlinePlace.Artist(a.id!!, a.name)) }) }
-                if (track.source.providerUri != null) add(MenuAction("Share") { actions.share(track) })
+                if (album?.id != null) add(MenuAction("الانتقال إلى الألبوم") { navigate(OnlinePlace.Collection(app.podium.core.model.PlaylistId(album.id!!.value), album.title, isAlbum = true)) })
+                artists.forEach { a -> add(MenuAction("الانتقال إلى ${a.name}") { navigate(OnlinePlace.Artist(a.id!!, a.name)) }) }
+                if (track.source.providerUri != null) add(MenuAction("مشاركة") { actions.share(track) })
             },
         ),
     )
@@ -210,8 +210,8 @@ fun showAddToPlaylist(
         val playlists = repository.cachedPlaylists
         overlay.show(
             MenuSpec(
-                "Add to playlist",
-                listOf(MenuAction("New playlist") { PendingPlaylist.tracks = tracks; navigate(OnlinePlace.NamePlaylist()) }) +
+                "إضافة إلى قائمة تشغيل",
+                listOf(MenuAction("قائمة جديدة") { PendingPlaylist.tracks = tracks; navigate(OnlinePlace.NamePlaylist()) }) +
                     playlists.map { p ->
                         MenuAction(p.name, note = if (p.id in holding) ADDED else null) {
                             repository.addToPlaylist(p.id, tracks) { added ->
@@ -225,7 +225,7 @@ fun showAddToPlaylist(
 }
 
 /** What a playlist that already holds the songs says (D-110). */
-const val ADDED = "Added"
+const val ADDED = "مضافة"
 
 /** Songs waiting to go into a playlist that's being named (transient: a step of one flow). */
 object PendingPlaylist {
@@ -250,7 +250,7 @@ fun TrackPlaylists(repository: OnlineRepository) {
 fun OnlineArtistRow(artist: ArtistSummary, focused: Boolean) {
     TrackRow(
         title = artist.name,
-        subtitle = artist.trackCount?.let { if (it == 1) "1 song" else "$it songs" } ?: "Artist",
+        subtitle = artist.trackCount?.let { if (it == 1) "أغنية واحدة" else "$it أغنية" } ?: "فنان",
         focused = focused,
         artworkUri = artist.artwork?.uri,
         roundArtwork = true,

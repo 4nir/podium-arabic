@@ -62,7 +62,7 @@ fun EqualizerScreen(repository: DeviceSettingsRepository, onBand: (Int) -> Unit)
             }
             EqRow.Preset -> if (!eq.enabled) haptics.reject() else overlay.show(
                 MenuSpec(
-                    "Preset: ${eq.preset.label}",
+                    "الإعداد المسبق: ${eq.preset.label}",
                     EqualizerPreset.entries.filter { it != EqualizerPreset.CUSTOM }.map { preset ->
                         MenuAction(preset.label) { repository.setEqualizer(eq.withPreset(preset)) }
                     },
@@ -70,7 +70,7 @@ fun EqualizerScreen(repository: DeviceSettingsRepository, onBand: (Int) -> Unit)
             )
             EqRow.Effect -> overlay.show(
                 MenuSpec(
-                    "Effect: ${effects.sound.label}",
+                    "التأثير: ${effects.sound.label}",
                     SoundEffect.entries.map { effect ->
                         MenuAction(effect.label) { repository.setSoundEffect(effect) }
                     },
@@ -90,9 +90,9 @@ fun EqualizerScreen(repository: DeviceSettingsRepository, onBand: (Int) -> Unit)
         modifier = Modifier.fillMaxSize(),
     ) { row, _, focused ->
         when (row) {
-            EqRow.Power -> MenuRow("Equaliser", focused, value = if (eq.enabled) "On" else "Off", showChevron = false)
-            EqRow.Preset -> MenuRow("Preset", focused, value = eq.preset.label, enabled = eq.enabled, showChevron = false)
-            EqRow.Effect -> MenuRow("Effect", focused, value = effects.sound.label, showChevron = false)
+            EqRow.Power -> MenuRow("موازن الصوت", focused, value = if (eq.enabled) "مفتوح" else "مغلق", showChevron = false)
+            EqRow.Preset -> MenuRow("إعداد مسبق", focused, value = eq.preset.label, enabled = eq.enabled, showChevron = false)
+            EqRow.Effect -> MenuRow("تأثير", focused, value = effects.sound.label, showChevron = false)
             is EqRow.Band -> MenuRow(bandLabel(row.index), focused, value = gainLabel(eq.gainsDb[row.index]), enabled = eq.enabled)
         }
     }
@@ -137,7 +137,7 @@ fun EqualizerBandScreen(repository: DeviceSettingsRepository, band: Int, onDone:
         ProgressBar({ (gain + EqualizerSettings.MAX_GAIN_DB) / (2 * EqualizerSettings.MAX_GAIN_DB) }, running = false, emphasized = true)
         Spacer(Modifier.height(Spacing.l))
         PodiumText(
-            "Turn the wheel to boost or cut. Press the center when it sounds right.",
+            "أدر العجلة للرفع أو الخفض. اضغط الوسط عندما يعجبك الصوت.",
             type.footnote,
             colors.labelSecondary,
             maxLines = 2,

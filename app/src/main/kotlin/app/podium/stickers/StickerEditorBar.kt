@@ -53,7 +53,7 @@ fun BoxScope.StickerEditorBar(space: PodiumSpaceState, editor: StickerEditorStat
             .padding(Spacing.m),
     ) {
         PodiumText(
-            if (chosen == null) "Touch a sticker to choose it." else "Drag it to move it. Two fingers resize and turn it.",
+            if (chosen == null) "المس ملصقًا لاختياره." else "اسحبه لنقله. إصبعان لتغيير حجمه وتدويره.",
             PodiumTheme.type.caption,
             ink.labelSecondary,
             maxLines = 2,
@@ -61,7 +61,7 @@ fun BoxScope.StickerEditorBar(space: PodiumSpaceState, editor: StickerEditorStat
         Spacer(Modifier.height(Spacing.s))
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             PanelButton(
-                "Take it off",
+                "أزله",
                 {
                     chosen?.let(store::removePlacement)
                     editor.selected = null
@@ -71,7 +71,7 @@ fun BoxScope.StickerEditorBar(space: PodiumSpaceState, editor: StickerEditorStat
                 color = if (chosen == null) ink.labelTertiary else ink.critical,
             )
             PanelButton(
-                "Done",
+                "تم",
                 {
                     editor.selected = null
                     space.stopEditing()

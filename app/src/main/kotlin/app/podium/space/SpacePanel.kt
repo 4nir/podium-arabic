@@ -118,7 +118,7 @@ fun BoxScope.SpacePanel(
                         .pointerInput(state) { detectTapGestures { state.focusSettings() } }
                         .semantics {
                             role = Role.Button
-                            contentDescription = "Settings. Activate to bring them close."
+                            contentDescription = "الإعدادات. فعّل لتقريبها."
                         },
                 )
             }
@@ -157,7 +157,7 @@ private fun PageCard(
             Box(Modifier.size(6.dp).background(ink.highlightText, CircleShape))
             Spacer(Modifier.width(Spacing.s))
             PodiumText("Podium", PodiumTheme.type.caption, ink.labelTertiary, Modifier.weight(1f))
-            SmallKey("Return to Podium", onReturn)
+            SmallKey("العودة إلى Podium", onReturn)
         }
         Spacer(Modifier.height(Spacing.s))
         AnimatedContent(
@@ -173,11 +173,11 @@ private fun PageCard(
             Column(Modifier.fillMaxSize()) {
                 when (shown) {
                     SpacePage.MAIN -> {
-                        PanelTitle("Stickers")
+                        PanelTitle("الملصقات")
                         Column(Modifier.weight(1f).fillMaxWidth()) { stickers() }
                         Divider()
-                        PanelRow("Help", "The Wheel, this space, stickers") { onPage(SpacePage.HELP) }
-                        PanelRow("Turn off Podium", "Stops the music and closes Podium", tint = ink.critical, chevron = false, onClick = onTurnOff)
+                        PanelRow("مساعدة", "العجلة، هذه المساحة، الملصقات") { onPage(SpacePage.HELP) }
+                        PanelRow("إطفاء Podium", "يوقف الموسيقى ويغلق Podium", tint = ink.critical, chevron = false, onClick = onTurnOff)
                     }
                     SpacePage.STICKER -> {
                         BackLink { onPage(SpacePage.MAIN) }
@@ -185,7 +185,7 @@ private fun PageCard(
                     }
                     SpacePage.HELP -> {
                         BackLink { onPage(SpacePage.MAIN) }
-                        PanelTitle("Help")
+                        PanelTitle("مساعدة")
                         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) { help() }
                     }
                 }
@@ -217,7 +217,7 @@ private fun SpaceToggle(state: PodiumSpaceState, modifier: Modifier) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         ToggleHalf("Podium", state.focus == SpaceFocus.PODIUM, state::focusPodium)
-        ToggleHalf("Settings", state.focus == SpaceFocus.SETTINGS, state::focusSettings)
+        ToggleHalf("الإعدادات", state.focus == SpaceFocus.SETTINGS, state::focusSettings)
     }
 }
 
@@ -281,13 +281,13 @@ private fun BackLink(onBack: () -> Unit) {
             .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onBack)
             .semantics {
                 role = Role.Button
-                contentDescription = "Back to stickers"
+                contentDescription = "رجوع إلى الملصقات"
             }
             .padding(vertical = Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Symbol(PodiumSymbol.ChevronLeft, ink.labelSecondary, size = 18.dp, weight = 600)
-        PodiumText("Stickers", PodiumTheme.type.caption, ink.labelSecondary)
+        PodiumText("الملصقات", PodiumTheme.type.caption, ink.labelSecondary)
     }
 }
 
@@ -364,29 +364,29 @@ internal fun SmallKey(label: String, onClick: () -> Unit) {
 /** Help (D-54): the controls, the space, stickers — and the guide again. */
 @Composable
 fun ColumnScope.HelpContent(onReplayGuide: () -> Unit) {
-    HelpSection("Basic navigation", listOf(
-        "Turn the Wheel" to "move through menus",
-        "Center" to "choose",
-        "Menu" to "go back (hold it for Home)",
-        "Play/Pause" to "play or pause; the arrows skip, hold them to scan",
+    HelpSection("التنقل الأساسي", listOf(
+        "أدر العجلة" to "للتنقل بين القوائم",
+        "الوسط" to "للاختيار",
+        "القائمة" to "للرجوع (اضغط مطوّلًا للرئيسية)",
+        "تشغيل/إيقاف" to "للتشغيل أو الإيقاف؛ الأسهم للتخطي، اضغطها مطوّلًا للمرور السريع",
     ))
-    HelpSection("Outside your Podium", listOf(
-        "Pinch with two fingers" to "on your Podium to step outside it, into this space",
-        "Podium and Settings, at the bottom" to "bring your Podium or this page close",
-        "Return to Podium, or spread two fingers" to "to go back to using it",
-        "Settings ▸ Podium body" to "opens this space without the gesture",
+    HelpSection("خارج Podium الخاص بك", listOf(
+        "اضغط بإصبعين" to "على Podium للخروج إليه، إلى هذه المساحة",
+        "Podium والإعدادات، في الأسفل" to "لتقريب Podium أو هذه الصفحة",
+        "العودة إلى Podium، أو افرد إصبعيك" to "للعودة إلى استخدامه",
+        "الإعدادات ▸ جسم Podium" to "يفتح هذه المساحة بدون الإيماءة",
     ))
-    HelpSection("Stickers", listOf(
-        "Add a sticker" to "choose a picture, keep its subject, give it a border, stick it on",
-        "One finger" to "moves a sticker while you arrange them",
-        "Two fingers" to "resize and turn it",
-        "Arrange stickers" to "move them later, or take one off",
+    HelpSection("الملصقات", listOf(
+        "إضافة ملصق" to "اختر صورة، احتفظ بموضوعها، أضف إطارًا، وألصقها",
+        "إصبع واحد" to "لتحريك ملصق أثناء ترتيبها",
+        "إصبعان" to "لتغيير حجمه وتدويره",
+        "ترتيب الملصقات" to "لنقلها لاحقًا، أو إزالة أحدها",
     ))
-    HelpSection("Turning off", listOf(
-        "Turn off Podium" to "stops the music and closes Podium completely",
+    HelpSection("الإطفاء", listOf(
+        "إطفاء Podium" to "يوقف الموسيقى ويغلق Podium تمامًا",
     ))
     Spacer(Modifier.height(Spacing.s))
-    PanelButton("Replay the hands-on guide", onReplayGuide, emphasized = false)
+    PanelButton("إعادة الجولة العملية", onReplayGuide, emphasized = false)
 }
 
 @Composable

@@ -197,9 +197,9 @@ fun SettingsScreen(
             }
             SettingsRow.Crossfade -> overlay.show(
                 app.podium.core.designsystem.component.MenuSpec(
-                    if (effects.crossfadeSeconds == 0) "Crossfade is off" else "Crossfade: ${crossfadeLabel(effects.crossfadeSeconds)}",
+                    if (effects.crossfadeSeconds == 0) "التلاشي المتقاطع مغلق" else "التلاشي المتقاطع: ${crossfadeLabel(effects.crossfadeSeconds)}",
                     AudioEffects.CROSSFADE_CHOICES.map { seconds ->
-                        app.podium.core.designsystem.component.MenuAction(if (seconds == 0) "Off" else crossfadeLabel(seconds)) { repository.setCrossfade(seconds) }
+                        app.podium.core.designsystem.component.MenuAction(if (seconds == 0) "مغلق" else crossfadeLabel(seconds)) { repository.setCrossfade(seconds) }
                     },
                 ),
             )
@@ -215,7 +215,7 @@ fun SettingsScreen(
             SettingsRow.Haptics -> if (haptics.fullControl) {
                 overlay.show(
                     app.podium.core.designsystem.component.MenuSpec(
-                        "Haptics: ${hapticProfile.label}",
+                        "الاهتزاز: ${hapticProfile.label}",
                         HapticProfile.entries.map { profile ->
                             app.podium.core.designsystem.component.MenuAction(profile.label) { repository.setHapticProfile(profile) }
                         },
@@ -237,9 +237,9 @@ fun SettingsScreen(
                     app.podium.core.designsystem.component.MenuSpec(
                         "Podium ${updates.version}",
                         listOfNotNull(
-                            app.podium.core.designsystem.component.MenuAction("Check now") { updates.checkNow() },
+                            app.podium.core.designsystem.component.MenuAction("تحقق الآن") { updates.checkNow() },
                             updates.automatic?.let {
-                                app.podium.core.designsystem.component.MenuAction(if (automaticUpdates) "Automatic checks: On" else "Automatic checks: Off") {
+                                app.podium.core.designsystem.component.MenuAction(if (automaticUpdates) "الفحص التلقائي: مفتوح" else "الفحص التلقائي: مغلق") {
                                     updates.setAutomatic(!automaticUpdates)
                                 }
                             },
@@ -265,70 +265,70 @@ fun SettingsScreen(
         modifier = Modifier.fillMaxSize(),
     ) { row, _, focused ->
         when (row) {
-            SettingsRow.Appearance -> MenuRow("Appearance", focused, value = appearance.display.label)
-            SettingsRow.PodiumSpace -> MenuRow("Podium body", focused, value = "Stickers, help, turn off")
+            SettingsRow.Appearance -> MenuRow("المظهر", focused, value = appearance.display.label)
+            SettingsRow.PodiumSpace -> MenuRow("جسم Podium", focused, value = "ملصقات، مساعدة، إطفاء")
             // Typing: the Wheel becomes Podium's keyboard, or the phone's keyboard appears (D-45).
             // Full screen (D-85): the phone's bars hidden; the title bar shows the time and the battery.
-            SettingsRow.FullScreen -> MenuRow("Full screen", focused, value = if (immersive) "On" else "Off", showChevron = false)
+            SettingsRow.FullScreen -> MenuRow("ملء الشاشة", focused, value = if (immersive) "مفتوح" else "مغلق", showChevron = false)
             SettingsRow.TitleBarBattery -> MenuRow(
-                "Battery in title bar",
+                "البطارية في شريط العنوان",
                 focused,
-                value = if (!immersive) "Full screen only" else if (titleBarBattery) "Shown" else "Hidden",
+                value = if (!immersive) "ملء الشاشة فقط" else if (titleBarBattery) "ظاهرة" else "مخفية",
                 enabled = immersive,
                 showChevron = false,
             )
             // Nostalgic (D-109): the original's own Now Playing, with no playback keys on the display.
             SettingsRow.NowPlayingLayout -> MenuRow(
-                "Now Playing",
+                "قيد التشغيل",
                 focused,
-                value = if (nostalgicNowPlaying) "Nostalgic" else "New",
+                value = if (nostalgicNowPlaying) "قديم" else "جديد",
                 showChevron = false,
             )
             // The tray slides away on Now Playing when nothing has been touched (D-108); the Wheel's
             // next move only brings it back.
             SettingsRow.HideNowPlayingTray -> MenuRow(
-                "Now Playing's tray",
+                "شريط قيد التشغيل",
                 focused,
-                value = if (hideNowPlayingTray) "Hides when idle" else "Always shown",
+                value = if (hideNowPlayingTray) "يختفي عند السكون" else "ظاهر دائمًا",
                 showChevron = false,
             )
-            SettingsRow.Keyboard -> MenuRow("Keyboard", focused, value = if (podiumKeyboard) "Podium" else "Phone", showChevron = false)
+            SettingsRow.Keyboard -> MenuRow("لوحة المفاتيح", focused, value = if (podiumKeyboard) "Podium" else "الهاتف", showChevron = false)
             SettingsRow.MusicFolders -> MenuRow(
-                "Music folders",
+                "مجلدات الموسيقى",
                 focused,
                 value = when {
                     folderList == null -> null
-                    selection == app.podium.sources.api.FolderSelection.Everything -> "All"
-                    else -> "${songsIncluded(folderList.orEmpty(), selection)} songs"
+                    selection == app.podium.sources.api.FolderSelection.Everything -> "الكل"
+                    else -> "${songsIncluded(folderList.orEmpty(), selection)} أغنية"
                 },
             )
-            SettingsRow.OnlineSources -> MenuRow(service?.name ?: "Online music", focused, value = onlineServiceSummary(service))
-            SettingsRow.CustomSources -> MenuRow("Custom sources", focused, value = customSourcesSummary(customList))
-            SettingsRow.Autoplay -> MenuRow("Autoplay", focused, value = if (autoplayOn) "On" else "Off", showChevron = false)
-            SettingsRow.Recommendations -> MenuRow("Online recommendations", focused, value = if (recommendationsOn) "On" else "Off", enabled = autoplayOn, showChevron = false)
-            SettingsRow.AvoidRepeats -> MenuRow("Avoid repeats", focused, value = if (avoidRepeatsOn) "On" else "Off", enabled = autoplayOn, showChevron = false)
+            SettingsRow.OnlineSources -> MenuRow(service?.name ?: "الموسيقى أونلاين", focused, value = onlineServiceSummary(service))
+            SettingsRow.CustomSources -> MenuRow("مصادر مخصصة", focused, value = customSourcesSummary(customList))
+            SettingsRow.Autoplay -> MenuRow("التشغيل التلقائي", focused, value = if (autoplayOn) "مفتوح" else "مغلق", showChevron = false)
+            SettingsRow.Recommendations -> MenuRow("توصيات أونلاين", focused, value = if (recommendationsOn) "مفتوح" else "مغلق", enabled = autoplayOn, showChevron = false)
+            SettingsRow.AvoidRepeats -> MenuRow("تجنّب التكرار", focused, value = if (avoidRepeatsOn) "مفتوح" else "مغلق", enabled = autoplayOn, showChevron = false)
             // Podium's own player (D-75 – D-77).
-            SettingsRow.Crossfade -> MenuRow("Crossfade", focused, value = if (effects.crossfadeSeconds == 0) "Off" else "${effects.crossfadeSeconds} s", showChevron = false)
-            SettingsRow.Equalizer -> MenuRow("Equaliser", focused, value = equalizerSummary(effects))
-            SettingsRow.SleepTimer -> MenuRow("Sleep timer", focused, value = sleepSummary, showChevron = false)
-            SettingsRow.OnlineLyrics -> MenuRow("Online lyrics", focused, value = if (onlineLyricsOn) "On" else "Off", showChevron = false)
+            SettingsRow.Crossfade -> MenuRow("التلاشي المتقاطع", focused, value = if (effects.crossfadeSeconds == 0) "مغلق" else "${effects.crossfadeSeconds} ث", showChevron = false)
+            SettingsRow.Equalizer -> MenuRow("موازن الصوت", focused, value = equalizerSummary(effects))
+            SettingsRow.SleepTimer -> MenuRow("مؤقّت النوم", focused, value = sleepSummary, showChevron = false)
+            SettingsRow.OnlineLyrics -> MenuRow("كلمات أونلاين", focused, value = if (onlineLyricsOn) "مفتوح" else "مغلق", showChevron = false)
             // The lyrics service's credit (LYRICS_ARCHITECTURE.md §9): its community wrote the words.
-            SettingsRow.LyricsCredit -> MenuRow("Lyrics from LRCLIB, written by its community", focused, enabled = false, showChevron = false)
+            SettingsRow.LyricsCredit -> MenuRow("الكلمات من LRCLIB، يكتبها مجتمعها", focused, enabled = false, showChevron = false)
             SettingsRow.Haptics -> MenuRow(
-                "Haptics",
+                "الاهتزاز",
                 focused,
-                value = if (haptics.fullControl) hapticProfile.label else if (hapticProfile == HapticProfile.OFF) "Off" else "On",
+                value = if (haptics.fullControl) hapticProfile.label else if (hapticProfile == HapticProfile.OFF) "مغلق" else "مفتوح",
                 showChevron = false,
             )
-            SettingsRow.Clicks -> MenuRow("Click sound", focused, value = if (clicksOn) "On" else "Off", showChevron = false)
-            SettingsRow.StartupSound -> MenuRow("Startup sound", focused, value = if (startupSound) "On" else "Off", showChevron = false)
-            SettingsRow.SoftwareUpdate -> MenuRow("Software update", focused, value = softwareUpdate?.version, showChevron = false)
+            SettingsRow.Clicks -> MenuRow("صوت النقر", focused, value = if (clicksOn) "مفتوح" else "مغلق", showChevron = false)
+            SettingsRow.StartupSound -> MenuRow("صوت البدء", focused, value = if (startupSound) "مفتوح" else "مغلق", showChevron = false)
+            SettingsRow.SoftwareUpdate -> MenuRow("تحديث البرنامج", focused, value = softwareUpdate?.version, showChevron = false)
         }
     }
 }
 
 /** "2 seconds", "12 seconds". */
-internal fun crossfadeLabel(seconds: Int): String = if (seconds == 1) "1 second" else "$seconds seconds"
+internal fun crossfadeLabel(seconds: Int): String = if (seconds == 1) "ثانية واحدة" else "$seconds ثانية"
 
 /**
  * Finish picker. Turning the wheel tries each finish on the device itself; the center keeps it,
@@ -526,7 +526,7 @@ fun CustomColorScreen(repository: DeviceSettingsRepository, target: ColorTarget 
                 .height(56.dp)
                 .background(Color(argb), ContinuousShape(16.dp))
                 .border(1.dp, colors.separator, ContinuousShape(16.dp))
-                .semantics { contentDescription = "Color preview ${formatHex(argb)}" },
+                .semantics { contentDescription = "معاينة اللون ${formatHex(argb)}" },
         )
         Spacer(Modifier.height(Spacing.l))
         Row(
@@ -553,7 +553,7 @@ fun CustomColorScreen(repository: DeviceSettingsRepository, target: ColorTarget 
                     }
                 },
                 textStyle = type.title.copy(color = colors.labelPrimary),
-                description = "Hex color code",
+                description = "كود اللون السداسي",
                 action = KeyboardAction.DONE,
                 onAction = { focusManager.clearFocus() },
                 layout = KeyLayout.HEX,
@@ -575,7 +575,7 @@ fun CustomColorScreen(repository: DeviceSettingsRepository, target: ColorTarget 
             Spacer(Modifier.height(Spacing.s))
         }
         PodiumText(
-            if (text.length in 1..5) "Use six hex digits, like 2F6F5E." else "Turn the Wheel to change ${channel.label.lowercase()}. Skip forward or back for the next bar.",
+            if (text.length in 1..5) "استخدم ستة أرقام سداسية، مثل 2F6F5E." else "أدر العجلة لتغيير ${channel.label.lowercase()}. اقفز للأمام أو للخلف للشريط التالي.",
             type.footnote,
             colors.labelSecondary,
             maxLines = 2,
@@ -591,7 +591,7 @@ fun CustomColorScreen(repository: DeviceSettingsRepository, target: ColorTarget 
                 },
             contentAlignment = Alignment.Center,
         ) {
-            PodiumText("Use this color", type.rowFocused, colors.onHighlight)
+            PodiumText("استخدم هذا اللون", type.rowFocused, colors.onHighlight)
         }
     }
 }
@@ -621,6 +621,6 @@ internal fun equalizerSummary(effects: AudioEffects): String {
     val fx = effects.sound.takeIf { it != app.podium.player.api.SoundEffect.NONE }?.label
     return when {
         eq != null && fx != null -> "$eq, $fx"
-        else -> eq ?: fx ?: "Off"
+        else -> eq ?: fx ?: "مغلق"
     }
 }

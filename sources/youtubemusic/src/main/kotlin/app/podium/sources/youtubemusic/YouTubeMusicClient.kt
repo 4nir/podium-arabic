@@ -35,7 +35,7 @@ internal class YouTubeMusicClient(
     private val userAgent: () -> String,
     private val session: () -> WebSession?,
     private val now: () -> Long = System::currentTimeMillis,
-    private val language: String = "en",
+    private val language: String = "ar",
     private val region: () -> String = { "US" },
     /** The channel being acted as (its page id), or null for the account's own. */
     private val onBehalfOf: () -> String? = { null },

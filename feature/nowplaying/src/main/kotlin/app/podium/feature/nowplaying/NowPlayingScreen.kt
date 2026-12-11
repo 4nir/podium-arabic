@@ -261,27 +261,27 @@ fun NowPlayingScreen(
                 MenuSpec(
                     item.title,
                     buildList {
-                        add(MenuAction("Lyrics", onSelect = onLyrics))
-                        add(MenuAction("Up Next", onSelect = onUpNext))
-                        add(MenuAction(if (isFavorite) "Remove from favorites" else "Add to favorites") { favorites.toggle(item.trackId) })
+                        add(MenuAction("الكلمات", onSelect = onLyrics))
+                        add(MenuAction("التالي", onSelect = onUpNext))
+                        add(MenuAction(if (isFavorite) "إزالة من المفضلة" else "إضافة إلى المفضلة") { favorites.toggle(item.trackId) })
                         // Add to playlist (D-106, D-109): the library's playlists for a song of the
                         // library, ONLINE's own for an online song. Never while another device plays.
                         if (remoteOwner == null) {
                             val online = environmentOf(item.trackId) != null
                             val song = playingTrack
                             if (!online && onAddToPlaylist != null) {
-                                add(MenuAction("Add to playlist") { onAddToPlaylist(item.trackId) })
+                                add(MenuAction("إضافة إلى قائمة تشغيل") { onAddToPlaylist(item.trackId) })
                             } else if (online && onAddOnlineToPlaylist != null && song != null) {
-                                add(MenuAction("Add to playlist") { onAddOnlineToPlaylist(song) })
+                                add(MenuAction("إضافة إلى قائمة تشغيل") { onAddOnlineToPlaylist(song) })
                             }
                         }
                         goTo.forEach(::add)
-                        if (sleepTimer != null) add(MenuAction("Sleep timer") { overlay.show(sleepTimerMenu(sleepTimer)) })
+                        if (sleepTimer != null) add(MenuAction("مؤقّت النوم") { overlay.show(sleepTimerMenu(sleepTimer)) })
                         if (remoteOwner != null) {
-                            add(MenuAction("Open ${remoteOwner.displayName}") { controller.openRemoteApp() })
-                            if (snapshot.canResumeLocal) add(MenuAction("Back to my music") { controller.resumeLocal() })
+                            add(MenuAction("فتح ${remoteOwner.displayName}") { controller.openRemoteApp() })
+                            if (snapshot.canResumeLocal) add(MenuAction("العودة إلى موسيقاي") { controller.resumeLocal() })
                         } else {
-                            add(MenuAction("Clear Up Next", enabled = queue.upNext.isNotEmpty()) { controller.clearUpcoming() })
+                            add(MenuAction("مسح قائمة التالي", enabled = queue.upNext.isNotEmpty()) { controller.clearUpcoming() })
                         }
                     },
                 ),
@@ -448,7 +448,7 @@ fun NowPlayingScreen(
 
     if (item == null) {
         Box(Modifier.fillMaxSize().padding(top = insets.top, bottom = insets.bottom), contentAlignment = Alignment.Center) {
-            MessageState(PodiumSymbol.Note, "Nothing playing", "Choose a song from Music to start.")
+            MessageState(PodiumSymbol.Note, "لا شيء قيد التشغيل", "اختر أغنية من الموسيقى للبدء.")
         }
         return
     }
@@ -711,7 +711,7 @@ internal fun ArtworkStage(
             maxWidth = maxWidth,
             maxHeight = maxHeight,
             modifier = Modifier
-                .semantics { contentDescription = "Artwork" },
+                .semantics { contentDescription = "الغلاف" },
         )
     }
 }
@@ -763,7 +763,7 @@ internal fun StatusColumn(p: NowPlayingParts, modifier: Modifier = Modifier) {
     val (note, problem) = statusNote(p, includeEnvironment = false)
     val quiet = colors.labelSecondary
     Column(modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        if (!p.queueHidden) PodiumText("${p.item.indexInQueue + 1} of ${p.item.queueSize}", type.caption, colors.labelSecondary)
+        if (!p.queueHidden) PodiumText("${p.item.indexInQueue + 1} من ${p.item.queueSize}", type.caption, colors.labelSecondary)
         QualityLabel.forNowPlaying(p.snapshot.quality)?.let { QualityChip(it) }
         p.environment?.let { PodiumText(it, type.caption, quiet) }
         p.sleepNote?.let { PodiumText(it, type.caption, colors.labelSecondary) }
@@ -792,12 +792,12 @@ private fun statusNote(p: NowPlayingParts, includeEnvironment: Boolean): Pair<St
     val note = when {
         remote != null && owner != null -> remoteNote(remote, owner)
         // While the player deals with a problem it says what it's doing, not only what went wrong.
-        recovery == Recovery.REFRESHING_STREAM -> "The stream dropped. Getting it again…"
+        recovery == Recovery.REFRESHING_STREAM -> "انقطع البث. جارٍ إعادته…"
         status is PlaybackStatus.Error && recovery == Recovery.SKIPPING -> skippingCopy(status.error)
         status is PlaybackStatus.Error -> errorCopy(status.error)
-        p.mode == WheelMode.Scrub -> "Scrubbing. Turn faster to cover more."
+        p.mode == WheelMode.Scrub -> "تقديم وتأخير. أدر أسرع لتقطع مسافة أكبر."
         // Which source serves the song is Podium's business, not the listener's (D-36).
-        p.snapshot.quality.codecMismatch -> p.snapshot.quality.sourceClaimed?.let(QualityLabel::format)?.let { "Source reported $it" }
+        p.snapshot.quality.codecMismatch -> p.snapshot.quality.sourceClaimed?.let(QualityLabel::format)?.let { "المصدر أفاد $it" }
         includeEnvironment -> p.environment
         else -> null
     }
@@ -818,14 +818,14 @@ internal fun LoadingBar() {
         shown = true
     }
     Row(
-        Modifier.fillMaxWidth().semantics { contentDescription = "Loading the song" },
+        Modifier.fillMaxWidth().semantics { contentDescription = "تحميل الأغنية" },
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (shown) {
             Pinwheel(size = 14.dp, color = colors.labelSecondary)
             Spacer(Modifier.width(Spacing.s))
-            PodiumText("Loading", PodiumTheme.type.caption, colors.labelSecondary)
+            PodiumText("جارٍ التحميل", PodiumTheme.type.caption, colors.labelSecondary)
         }
     }
 }
@@ -848,7 +848,7 @@ private fun StatusSlot(p: NowPlayingParts) {
     val quiet = if (colors.isTonal) colors.labelSecondary else colors.labelTertiary
     Column(Modifier.fillMaxWidth().height(maxOf(34.dp, lineHeight * 2 + 4.dp)), verticalArrangement = Arrangement.Center) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            PodiumText(if (p.queueHidden) "" else "${p.item.indexInQueue + 1} of ${p.item.queueSize}", type.caption, quiet)
+            PodiumText(if (p.queueHidden) "" else "${p.item.indexInQueue + 1} من ${p.item.queueSize}", type.caption, quiet)
             quality?.let { PodiumText(it, type.caption, quiet) }
         }
         PodiumText(
@@ -863,21 +863,21 @@ private fun StatusSlot(p: NowPlayingParts) {
 
 /** Glyph, label and on/off state for an action. */
 internal fun actionLook(p: NowPlayingParts, action: Action): Triple<PodiumSymbol, String, Boolean?> = when (action) {
-    Action.Shuffle -> Triple(if (p.snapshot.shuffleEnabled) PodiumSymbol.ShuffleOn else PodiumSymbol.Shuffle, "Shuffle", p.snapshot.shuffleEnabled)
+    Action.Shuffle -> Triple(if (p.snapshot.shuffleEnabled) PodiumSymbol.ShuffleOn else PodiumSymbol.Shuffle, "خلط", p.snapshot.shuffleEnabled)
     Action.Repeat -> Triple(
         if (p.snapshot.repeatMode == RepeatMode.ONE) PodiumSymbol.RepeatOne else PodiumSymbol.Repeat,
         when (p.snapshot.repeatMode) {
-            RepeatMode.OFF -> "Repeat"
-            RepeatMode.ALL -> "Repeat all"
-            RepeatMode.ONE -> "Repeat one"
+            RepeatMode.OFF -> "تكرار"
+            RepeatMode.ALL -> "تكرار الكل"
+            RepeatMode.ONE -> "تكرار واحدة"
         },
         p.snapshot.repeatMode != RepeatMode.OFF,
     )
-    Action.Favorite -> Triple(PodiumSymbol.Favorite, "Favorite", p.isFavorite)
-    Action.Lyrics -> Triple(PodiumSymbol.Lyrics, "Lyrics", null)
-    Action.Vinyl -> Triple(PodiumSymbol.Album, "Vinyl", null)
-    Action.Queue -> Triple(PodiumSymbol.Queue, "Up Next", null)
-    Action.More -> Triple(PodiumSymbol.More, "More", null)
+    Action.Favorite -> Triple(PodiumSymbol.Favorite, "مفضلة", p.isFavorite)
+    Action.Lyrics -> Triple(PodiumSymbol.Lyrics, "الكلمات", null)
+    Action.Vinyl -> Triple(PodiumSymbol.Album, "أسطوانة", null)
+    Action.Queue -> Triple(PodiumSymbol.Queue, "التالي", null)
+    Action.More -> Triple(PodiumSymbol.More, "المزيد", null)
 }
 
 /** A glyph button for the screen: generous touch target, press feedback, TalkBack state. */
@@ -908,7 +908,7 @@ internal fun ControlButton(
             .semantics {
                 role = Role.Button
                 contentDescription = label
-                if (toggled != null) stateDescription = if (toggled) "On" else "Off"
+                if (toggled != null) stateDescription = if (toggled) "مفتوح" else "مغلق"
             },
         contentAlignment = Alignment.Center,
     ) {
@@ -929,16 +929,16 @@ private fun RepeatMode.next() = when (this) {
  */
 fun sleepTimerMenu(timer: SleepTimer): MenuSpec {
     val state = timer.state.value
-    val title = if (state == SleepTimerState.Off) "Sleep timer" else {
-        "Sleep timer, " + SleepTimerText.summary(state, timer.remainingMs()).replaceFirstChar { it.lowercase() }
+    val title = if (state == SleepTimerState.Off) "مؤقّت النوم" else {
+        "مؤقّت النوم، " + SleepTimerText.summary(state, timer.remainingMs()).replaceFirstChar { it.lowercase() }
     }
     return MenuSpec(
         title,
         buildList {
-            if (state != SleepTimerState.Off) add(MenuAction("Turn off") { timer.cancel() })
+            if (state != SleepTimerState.Off) add(MenuAction("إيقاف") { timer.cancel() })
             SleepTimer.CHOICES.forEach { minutes -> add(MenuAction(SleepTimerText.choice(minutes)) { timer.start(minutes) }) }
-            add(MenuAction("End of song") { timer.stopAtEndOfSong() })
-            add(MenuAction("End of album") { timer.stopAtEndOfAlbum() })
+            add(MenuAction("نهاية الأغنية") { timer.stopAtEndOfSong() })
+            add(MenuAction("نهاية الألبوم") { timer.stopAtEndOfAlbum() })
         },
     )
 }
@@ -948,9 +948,9 @@ fun sleepTimerMenu(timer: SleepTimer): MenuSpec {
  * (D-74), or from a live station (D-90).
  */
 internal fun videoNote(kind: MediaKind): String? = when (kind) {
-    MediaKind.MUSIC_VIDEO -> "Audio from the music video"
-    MediaKind.VIDEO -> "Audio from a video"
-    MediaKind.LIVE -> "Live radio"
+    MediaKind.MUSIC_VIDEO -> "صوت من الفيديو الموسيقي"
+    MediaKind.VIDEO -> "صوت من فيديو"
+    MediaKind.LIVE -> "بث مباشر"
     MediaKind.SONG, MediaKind.EPISODE -> null
 }
 
@@ -966,38 +966,38 @@ internal fun goToActions(
     if (track == null) return emptyList()
     val artists = track.artists.filter { it.id != null }.distinctBy { it.id }
     return buildList {
-        if (track.album?.id != null) add(MenuAction("Go to album") { onOpenAlbum(track) })
-        artists.forEach { a -> add(MenuAction("Go to ${a.name}") { onOpenArtist(a) }) }
+        if (track.album?.id != null) add(MenuAction("الانتقال إلى الألبوم") { onOpenAlbum(track) })
+        artists.forEach { a -> add(MenuAction("الانتقال إلى ${a.name}") { onOpenArtist(a) }) }
     }
 }
 
 internal fun remoteNote(remote: RemoteStatus, owner: String): String = when {
-    remote.starting -> "Starting in $owner"
-    remote.problem == RemoteProblem.NEEDS_ACCESS -> "Opened in $owner. Allow media controls in Settings to control it here."
-    remote.problem == RemoteProblem.NO_APP -> "Install $owner to play this song."
-    remote.problem == RemoteProblem.DID_NOT_START -> "$owner didn't start it. Hold Center, then Open $owner."
-    remote.problem == RemoteProblem.ENDED -> "$owner stopped. Choose a song to play again."
-    else -> "Playing in $owner"
+    remote.starting -> "يبدأ في $owner"
+    remote.problem == RemoteProblem.NEEDS_ACCESS -> "فُتح في $owner. اسمح بأدوات التحكم في الإعدادات للتحكم به من هنا."
+    remote.problem == RemoteProblem.NO_APP -> "ثبّت $owner لتشغيل هذه الأغنية."
+    remote.problem == RemoteProblem.DID_NOT_START -> "$owner لم يشغّلها. اضغط مطوّلًا على الوسط، ثم افتح $owner."
+    remote.problem == RemoteProblem.ENDED -> "$owner توقف. اختر أغنية للتشغيل مرة أخرى."
+    else -> "يعمل في $owner"
 }
 
 /** Error copy (design-system.md §11): what happened, what's next; never raw exception text. */
 /** An error, and that the next song is on its way. */
 internal fun skippingCopy(error: PodiumError): String = when (error) {
-    is PodiumError.Network, PodiumError.Offline -> "Can't reach the music source. Skipping to the next song."
-    is PodiumError.RateLimited, is PodiumError.Server -> "The music source isn't answering right now. Skipping to the next song."
-    is PodiumError.NotFound -> "This song isn't available right now. Skipping to the next one."
-    else -> "This song can't play right now. Skipping to the next one."
+    is PodiumError.Network, PodiumError.Offline -> "لا يمكن الوصول إلى مصدر الموسيقى. جارٍ التخطي إلى الأغنية التالية."
+    is PodiumError.RateLimited, is PodiumError.Server -> "مصدر الموسيقى لا يستجيب الآن. جارٍ التخطي إلى الأغنية التالية."
+    is PodiumError.NotFound -> "هذه الأغنية غير متاحة الآن. جارٍ التخطي إلى التالية."
+    else -> "هذه الأغنية لا تعمل الآن. جارٍ التخطي إلى التالية."
 }
 
 internal fun errorCopy(error: PodiumError): String = when (error) {
-    is PodiumError.NotPlayable -> "This song can't play right now. Choose another one."
-    is PodiumError.AuthExpired -> "Your sign-in expired. Sign in again from Settings."
-    is PodiumError.InvalidMedia, is PodiumError.UnsupportedFormat -> "This song can't be played. Skipping to the next one."
-    is PodiumError.NotFound -> "This song isn't available right now. Skipping to the next one."
-    is PodiumError.Network, PodiumError.Offline -> "Can't reach the music source. Check your connection."
-    is PodiumError.AuthRequired -> "Sign in to this source again to keep listening."
-    is PodiumError.PermissionRequired -> "Allow music access from Home to play this song."
-    is PodiumError.RateLimited -> "The music source is busy. Try again in a few minutes."
-    is PodiumError.Server -> "The music source isn't answering right now. Try again in a moment."
-    else -> "Something went wrong playing this song."
+    is PodiumError.NotPlayable -> "هذه الأغنية لا تعمل الآن. اختر أخرى."
+    is PodiumError.AuthExpired -> "انتهت صلاحية تسجيل دخولك. سجّل الدخول من الإعدادات."
+    is PodiumError.InvalidMedia, is PodiumError.UnsupportedFormat -> "لا يمكن تشغيل هذه الأغنية. جارٍ التخطي إلى التالية."
+    is PodiumError.NotFound -> "هذه الأغنية غير متاحة الآن. جارٍ التخطي إلى التالية."
+    is PodiumError.Network, PodiumError.Offline -> "لا يمكن الوصول إلى مصدر الموسيقى. تحقق من اتصالك."
+    is PodiumError.AuthRequired -> "سجّل الدخول إلى هذا المصدر مرة أخرى لمتابعة الاستماع."
+    is PodiumError.PermissionRequired -> "اسمح بالوصول إلى الموسيقى من الشاشة الرئيسية لتشغيل هذه الأغنية."
+    is PodiumError.RateLimited -> "مصدر الموسيقى مشغول. حاول بعد بضع دقائق."
+    is PodiumError.Server -> "مصدر الموسيقى لا يستجيب الآن. حاول بعد قليل."
+    else -> "حدث خطأ أثناء تشغيل هذه الأغنية."
 }

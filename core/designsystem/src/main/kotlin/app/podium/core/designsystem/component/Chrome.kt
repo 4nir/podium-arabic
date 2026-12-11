@@ -88,7 +88,7 @@ fun TitleBar(title: String, canGoBack: Boolean, onBack: () -> Unit, modifier: Mo
             enter = fadeIn(motion.fadeFast()) + scaleIn(PodiumMotion.pressOut(), initialScale = 0.8f),
             exit = fadeOut(motion.fadeFast()) + scaleOut(PodiumMotion.pressIn(), targetScale = 0.8f),
         ) {
-            GlassIconButton(PodiumSymbol.ChevronLeft, "Back", onBack)
+            GlassIconButton(PodiumSymbol.ChevronLeft, "رجوع", onBack)
         }
         AnimatedContent(
             targetState = title,
@@ -161,7 +161,7 @@ fun MiniPlayer(
                 haptics.navigate(forward = true)
                 onOpen()
             }
-            .semantics { contentDescription = "Now playing: $title, $subtitle. Opens Now Playing" },
+            .semantics { contentDescription = "قيد التشغيل: $title، $subtitle. يفتح شاشة التشغيل" },
     ) {
         // The artwork sits 8 dp from the top, the bottom and the start, and the last key's glyph
         // 8 dp from the end (D-103).
@@ -185,7 +185,7 @@ fun MiniPlayer(
                     }
                     .semantics {
                         role = Role.Button
-                        contentDescription = if (isPlaying) "Pause" else "Play"
+                        contentDescription = if (isPlaying) "إيقاف مؤقت" else "تشغيل"
                     },
                 contentAlignment = Alignment.Center,
             ) {
@@ -202,7 +202,7 @@ fun MiniPlayer(
                         }
                         .semantics {
                             role = Role.Button
-                            contentDescription = "Next track"
+                            contentDescription = "الأغنية التالية"
                         },
                     contentAlignment = Alignment.Center,
                 ) {

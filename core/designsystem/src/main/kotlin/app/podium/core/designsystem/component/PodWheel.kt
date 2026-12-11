@@ -153,12 +153,12 @@ fun PodWheel(
         modifier
             .size(diameter)
             .semantics {
-                contentDescription = "Wheel"
+                contentDescription = "العجلة"
                 customActions = listOf(
-                    CustomAccessibilityAction("Move up") { currentOnInput(PodiumInput.Rotate(-1)); true },
-                    CustomAccessibilityAction("Move down") { currentOnInput(PodiumInput.Rotate(1)); true },
-                    CustomAccessibilityAction("More options") { currentOnInput(PodiumInput.LongPress(WheelButton.CENTER)); true },
-                    CustomAccessibilityAction("Go to Home") { currentOnInput(PodiumInput.LongPress(WheelButton.MENU)); true },
+                    CustomAccessibilityAction("أعلى") { currentOnInput(PodiumInput.Rotate(-1)); true },
+                    CustomAccessibilityAction("أسفل") { currentOnInput(PodiumInput.Rotate(1)); true },
+                    CustomAccessibilityAction("خيارات أكثر") { currentOnInput(PodiumInput.LongPress(WheelButton.CENTER)); true },
+                    CustomAccessibilityAction("اذهب إلى الرئيسية") { currentOnInput(PodiumInput.LongPress(WheelButton.MENU)); true },
                 )
             }
             .pointerInput(diameter) {
@@ -384,24 +384,24 @@ fun PodWheel(
                     .semantics {
                         role = Role.Button
                         contentDescription = label
-                        if (button == WheelButton.PLAY_PAUSE) stateDescription = if (isPlaying) "Playing" else "Paused"
+                        if (button == WheelButton.PLAY_PAUSE) stateDescription = if (isPlaying) "قيد التشغيل" else "متوقف مؤقتًا"
                         onClick { currentOnInput(PodiumInput.Press(button)); true }
                     },
                 contentAlignment = Alignment.Center,
             ) { content() }
         }
-        Legend(0f, WheelButton.MENU, "Back") {
+        Legend(0f, WheelButton.MENU, "رجوع") {
             // One line, as wide as the face sets it, centred on its key.
-            BasicText("MENU", Modifier.wrapContentSize(unbounded = true), style = type.wheelLegend.copy(color = legendColor, shadow = engraved), softWrap = false, maxLines = 1)
+            BasicText("القائمة", Modifier.wrapContentSize(unbounded = true), style = type.wheelLegend.copy(color = legendColor, shadow = engraved), softWrap = false, maxLines = 1)
         }
-        Legend(90f, WheelButton.NEXT, "Next track") { Symbol(PodiumSymbol.Next, legendColor, size = 22.dp, weight = 700, filled = true, shadow = engraved) }
-        Legend(180f, WheelButton.PLAY_PAUSE, if (isPlaying) "Pause" else "Play") {
+        Legend(90f, WheelButton.NEXT, "الأغنية التالية") { Symbol(PodiumSymbol.Next, legendColor, size = 22.dp, weight = 700, filled = true, shadow = engraved) }
+        Legend(180f, WheelButton.PLAY_PAUSE, if (isPlaying) "إيقاف مؤقت" else "تشغيل") {
             Row2 {
                 Symbol(PodiumSymbol.Play, legendColor, size = 18.dp, weight = 700, filled = true, shadow = engraved)
                 Symbol(PodiumSymbol.Pause, legendColor, size = 18.dp, weight = 700, filled = true, shadow = engraved)
             }
         }
-        Legend(270f, WheelButton.PREVIOUS, "Previous track") { Symbol(PodiumSymbol.Previous, legendColor, size = 22.dp, weight = 700, filled = true, shadow = engraved) }
+        Legend(270f, WheelButton.PREVIOUS, "الأغنية السابقة") { Symbol(PodiumSymbol.Previous, legendColor, size = 22.dp, weight = 700, filled = true, shadow = engraved) }
 
         // The center: a separate, smaller piece of glass.
         Box(
@@ -444,7 +444,7 @@ fun PodWheel(
                 )
                 .semantics {
                     role = Role.Button
-                    contentDescription = "Select"
+                    contentDescription = "اختيار"
                     onClick { currentOnInput(PodiumInput.Press(WheelButton.CENTER)); true }
                 },
         ) {

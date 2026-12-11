@@ -121,21 +121,21 @@ class WebSignInActivity : ComponentActivity() {
                         PodiumText(flow.title, type.row, colors.labelPrimary, modifier = Modifier.weight(1f))
                         if (state.step == WebSignInChecks.Step.ON_PAGE) {
                             PodiumText(
-                                "Check sign-in",
+                                "تحقق من الدخول",
                                 type.row,
                                 colors.labelPrimary,
                                 modifier = Modifier.clickable { checks.checkNow() }.padding(horizontal = 8.dp, vertical = 4.dp),
                             )
                         }
                         PodiumText(
-                            "Cancel",
+                            "إلغاء",
                             type.row,
                             colors.labelSecondary,
                             modifier = Modifier.clickable { finish() }.padding(horizontal = 8.dp, vertical = 4.dp),
                         )
                     }
                     PodiumText(
-                        "You sign in on the service's own page. Podium never sees your password.",
+                        "تسجّل الدخول في صفحة الخدمة نفسها. لا يرى Podium كلمة مرورك أبدًا.",
                         type.caption,
                         colors.labelSecondary,
                         modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp),
@@ -150,14 +150,14 @@ class WebSignInActivity : ComponentActivity() {
                             PodiumText(notice.text, type.caption, colors.labelSecondary, modifier = Modifier.weight(1f))
                             if (notice.startOver) {
                                 PodiumText(
-                                    "Start over",
+                                    "البدء من جديد",
                                     type.caption,
                                     colors.labelPrimary,
                                     modifier = Modifier.clickable { startOver(checks) }.padding(4.dp),
                                 )
                             }
                             PodiumText(
-                                "Dismiss",
+                                "إغلاق",
                                 type.caption,
                                 colors.labelPrimary,
                                 modifier = Modifier.clickable { checks.dismissNotice() }.padding(4.dp),
@@ -183,7 +183,7 @@ class WebSignInActivity : ComponentActivity() {
                                 verticalArrangement = Arrangement.Center,
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
-                                PodiumText("Checking your account…", type.body, colors.labelPrimary)
+                                PodiumText("جارٍ التحقق من حسابك…", type.body, colors.labelPrimary)
                                 if (state.slow) {
                                     Spacer(Modifier.height(8.dp))
                                     PodiumText(WebSignInChecks.SLOW, type.caption, colors.labelSecondary)
@@ -199,14 +199,14 @@ class WebSignInActivity : ComponentActivity() {
                                 Row {
                                     if (state.canRetry) {
                                         PodiumText(
-                                            "Try again",
+                                            "حاول مجددًا",
                                             type.row,
                                             colors.labelPrimary,
                                             modifier = Modifier.clickable { checks.checkNow() }.padding(12.dp),
                                         )
                                     }
                                     PodiumText(
-                                        "Start over",
+                                        "البدء من جديد",
                                         type.row,
                                         colors.labelPrimary,
                                         modifier = Modifier.clickable { startOver(checks) }.padding(12.dp),

@@ -164,17 +164,17 @@ internal class WebSignInChecks(
     }
 
     internal companion object {
-        const val NOT_FINISHED = "Sign-in isn't finished yet. Finish the steps on the page, then tap Check sign-in."
-        const val NOT_FINISHED_START_OVER = "Sign-in isn't finished yet. Tap Start over to sign in again."
-        const val STILL_WAITING = "Still waiting for the page to finish signing in. When you're done there, tap Check sign-in."
-        const val BLOCKED = "The page tried to open something Podium doesn't allow, so it stopped there. Tap Start over to try again."
-        const val PAGE_ERROR = "The page couldn't load. Check your connection, then tap Start over."
-        const val CERTIFICATE = "The page's security certificate couldn't be checked, so it was stopped. Check the phone's date and time, then tap Start over."
-        const val PAGE_LOST = "The sign-in page stopped working. Tap Start over to load it again."
-        const val UNREACHABLE = "Couldn't reach the service. Check your connection, then try again."
-        const val NOT_ACCEPTED = "The service didn't accept this sign-in. Tap Start over to sign in again."
-        const val NOT_FINISHED_CHECK = "Couldn't finish signing in. Try again, or start over."
-        const val SLOW = "This can take a while on a slow connection. Keep waiting, or tap Cancel to stop."
+        const val NOT_FINISHED = "لم يكتمل تسجيل الدخول بعد. أكمل الخطوات في الصفحة، ثم اضغط تحقق من الدخول."
+        const val NOT_FINISHED_START_OVER = "لم يكتمل تسجيل الدخول بعد. اضغط البدء من جديد لتسجيل الدخول مجددًا."
+        const val STILL_WAITING = "ما زلنا ننتظر الصفحة لإكمال تسجيل الدخول. عندما تنتهي هناك، اضغط تحقق من الدخول."
+        const val BLOCKED = "حاولت الصفحة فتح شيء لا يسمح به Podium، فتوقفت. اضغط البدء من جديد للمحاولة."
+        const val PAGE_ERROR = "تعذّر تحميل الصفحة. تحقق من اتصالك، ثم اضغط البدء من جديد."
+        const val CERTIFICATE = "تعذّر التحقق من شهادة أمان الصفحة، فأُوقفت. تحقق من تاريخ ووقت الهاتف، ثم اضغط البدء من جديد."
+        const val PAGE_LOST = "توقفت صفحة تسجيل الدخول. اضغط البدء من جديد لتحميلها."
+        const val UNREACHABLE = "تعذّر الوصول إلى الخدمة. تحقق من اتصالك، ثم حاول مجددًا."
+        const val NOT_ACCEPTED = "لم تقبل الخدمة تسجيل الدخول هذا. اضغط البدء من جديد لتسجيل الدخول مجددًا."
+        const val NOT_FINISHED_CHECK = "تعذّر إكمال تسجيل الدخول. حاول مجددًا، أو ابدأ من جديد."
+        const val SLOW = "قد يستغرق وقتًا على اتصال بطيء. انتظر، أو اضغط إلغاء للتوقف."
 
         fun failureText(problem: SetupProblem): String = when (problem) {
             SetupProblem.UNREACHABLE -> UNREACHABLE

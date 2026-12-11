@@ -346,50 +346,50 @@ private val BackStackSaver = listSaver<SnapshotStateList<Dest>, String>(
 @Composable
 private fun titleOf(dest: Dest, graph: AppGraph): String = when (dest) {
     Dest.Home -> "Podium"
-    Dest.Music -> "Music"
-    Dest.CoverFlow -> "Cover Flow"
-    Dest.Albums -> "Albums"
-    Dest.Artists -> "Artists"
-    Dest.Songs -> "Songs"
-    Dest.Favorites -> "Favorites"
-    Dest.Playlists -> "Playlists"
+    Dest.Music -> "الموسيقى"
+    Dest.CoverFlow -> "تدفّق الأغلفة"
+    Dest.Albums -> "الألبومات"
+    Dest.Artists -> "الفنانون"
+    Dest.Songs -> "الأغاني"
+    Dest.Favorites -> "المفضلة"
+    Dest.Playlists -> "قوائم التشغيل"
     is Dest.Playlist -> graph.playlists.playlists.collectAsStateWithLifecycle().value?.firstOrNull { it.id == dest.id }?.name ?: dest.name
-    is Dest.AddSongs -> "Add songs"
-    is Dest.NamePlaylist -> if (dest.playlistId == null) "New playlist" else "Rename"
-    Dest.NowPlaying -> "Now Playing"
-    Dest.UpNext -> "Up Next"
-    Dest.Lyrics -> "Lyrics"
-    Dest.Settings -> "Settings"
-    is Dest.MusicFolders -> if (dest.path.isEmpty()) "Music folders" else dest.path.trimEnd('/').substringAfterLast('/')
+    is Dest.AddSongs -> "إضافة أغانٍ"
+    is Dest.NamePlaylist -> if (dest.playlistId == null) "قائمة جديدة" else "إعادة تسمية"
+    Dest.NowPlaying -> "قيد التشغيل"
+    Dest.UpNext -> "التالي"
+    Dest.Lyrics -> "الكلمات"
+    Dest.Settings -> "الإعدادات"
+    is Dest.MusicFolders -> if (dest.path.isEmpty()) "مجلدات الموسيقى" else dest.path.trimEnd('/').substringAfterLast('/')
     is Dest.Online -> dest.place.title
-    Dest.Appearance -> "Appearance"
-    Dest.DeviceBody -> "Device body"
-    Dest.VirtualDisplay -> "Virtual display"
-    Dest.Theme -> "Theme"
-    Dest.Font -> "Font"
-    Dest.LyricsFont -> "Lyrics font"
-    Dest.LyricsTheme -> "Lyrics theme"
-    Dest.Background -> "Background"
-    Dest.Finish -> "Finish"
-    Dest.CustomColor -> "Custom color"
-    Dest.DisplayColor -> "Background color"
+    Dest.Appearance -> "المظهر"
+    Dest.DeviceBody -> "جسم الجهاز"
+    Dest.VirtualDisplay -> "الشاشة الافتراضية"
+    Dest.Theme -> "السمة"
+    Dest.Font -> "الخط"
+    Dest.LyricsFont -> "خط الكلمات"
+    Dest.LyricsTheme -> "سمة الكلمات"
+    Dest.Background -> "الخلفية"
+    Dest.Finish -> "الطلاء"
+    Dest.CustomColor -> "لون مخصص"
+    Dest.DisplayColor -> "لون الخلفية"
     is Dest.Level -> dest.level.label
-    Dest.Equalizer -> "Equaliser"
+    Dest.Equalizer -> "موازن الصوت"
     is Dest.EqualizerBand -> app.podium.feature.settings.bandLabel(dest.band)
-    Dest.OnlineSources -> graph.onlineService.state.collectAsStateWithLifecycle().value?.name ?: "Online music"
-    Dest.OnlineChannel -> "Channel"
-    Dest.CustomSources -> "Custom sources"
-    Dest.AddCustomSource -> "Add a source"
-    is Dest.CustomSource -> graph.customSources.sources.collectAsStateWithLifecycle().value.firstOrNull { it.id == dest.id }?.name ?: "Source"
+    Dest.OnlineSources -> graph.onlineService.state.collectAsStateWithLifecycle().value?.name ?: "الموسيقى أونلاين"
+    Dest.OnlineChannel -> "القناة"
+    Dest.CustomSources -> "مصادر مخصصة"
+    Dest.AddCustomSource -> "إضافة مصدر"
+    is Dest.CustomSource -> graph.customSources.sources.collectAsStateWithLifecycle().value.firstOrNull { it.id == dest.id }?.name ?: "مصدر"
     is Dest.CustomSourceOption -> graph.customSources.sources.collectAsStateWithLifecycle().value
-        .firstOrNull { it.id == dest.id }?.options?.firstOrNull { it.key == dest.key }?.label ?: "Setting"
+        .firstOrNull { it.id == dest.id }?.options?.firstOrNull { it.key == dest.key }?.label ?: "إعداد"
     is Dest.Album -> {
         val album by remember(dest) { graph.library.album(dest.id) }.collectAsStateWithLifecycle(initialValue = null)
-        album?.album?.title ?: "Album"
+        album?.album?.title ?: "ألبوم"
     }
     is Dest.Artist -> {
         val artist by remember(dest) { graph.library.artist(dest.id) }.collectAsStateWithLifecycle(initialValue = null)
-        artist?.artist?.name ?: "Artist"
+        artist?.artist?.name ?: "فنان"
     }
 }
 
@@ -671,7 +671,7 @@ fun PodiumApp(graph: AppGraph, onSourceAction: (CapabilityAction) -> Unit, onTur
                                 label = "power",
                             ) { on ->
                                 if (!on) {
-                                    Box(Modifier.fillMaxSize().background(Color.Black).semantics { contentDescription = "Display off" })
+                                    Box(Modifier.fillMaxSize().background(Color.Black).semantics { contentDescription = "الشاشة مطفأة" })
                                 } else {
                                     val booting = power == Power.BOOTING
                                     // A fresh one each time the display comes on.
@@ -995,7 +995,7 @@ private fun PreviousColumn(previous: Dest, current: Dest, graph: AppGraph, navig
         is Dest.CustomSourceOption -> "Option:${current.key}"
         else -> titleOf(current, graph)
     }
-    val backLabel = "Back to ${titleOf(previous, graph)}"
+    val backLabel = "رجوع إلى ${titleOf(previous, graph)}"
     Box(modifier) {
         Box(Modifier.fillMaxSize()) {
             CompositionLocalProvider(
@@ -1073,7 +1073,7 @@ private fun ScreenContent(
                 onShuffleSongs = {
                     val tracks = (graph.library.songs.value as? LibraryState.Ready)?.tracks.orEmpty()
                     if (tracks.isNotEmpty()) {
-                        controller.playContext(tracks.map { it.id }, 0, "Songs", shuffle = true)
+                        controller.playContext(tracks.map { it.id }, 0, "أغاني", shuffle = true)
                         navigator.showNowPlaying()
                     }
                 },
@@ -1136,7 +1136,7 @@ private fun ScreenContent(
         )
         Dest.Songs -> SongsScreen(
             repository = graph.library,
-            onPlay = { tracks, index -> play(tracks, index, "Songs") },
+            onPlay = { tracks, index -> play(tracks, index, "أغاني") },
             onPlayNext = playNext,
             onAddToQueue = addToQueue,
         )
@@ -1601,7 +1601,7 @@ private fun rememberOnlineActions(graph: AppGraph, navigator: Navigator): Online
                 graph.catalog.remember(listOf(track))
                 if (graph.playsRemotely(track)) {
                     // The app that plays it carries on from this song itself (§8.5).
-                    controller.playCollection(listOf(track.id), 0, "${track.title} radio", RemoteContext.Radio(track))
+                    controller.playCollection(listOf(track.id), 0, "${track.title} راديو", RemoteContext.Radio(track))
                 } else {
                     // Only this song is queued: autoplay asks its source for songs like it straight
                     // away (the queue is short), so Up Next fills with them while it plays (D-74).
@@ -1614,13 +1614,13 @@ private fun rememberOnlineActions(graph: AppGraph, navigator: Navigator): Online
                 graph.catalog.remember(listOf(track))
                 if (graph.playsRemotely(track)) {
                     // The app that plays it runs its own radio from this song (YOUTUBE_MUSIC_ARCHITECTURE §8.5).
-                    controller.playCollection(listOf(track.id), 0, "${track.title} radio", RemoteContext.Radio(track))
+                    controller.playCollection(listOf(track.id), 0, "${track.title} راديو", RemoteContext.Radio(track))
                     navigator.showNowPlaying()
                     return
                 }
                 scope.launch {
                     val more = graph.recommendations.recommend(RecommendationRequest(listOf(track), setOf(track.id), RADIO_SIZE))
-                    startRadio(listOf(track) + more.filter { it.id != track.id }, "${track.title} radio")
+                    startRadio(listOf(track) + more.filter { it.id != track.id }, "${track.title} راديو")
                 }
             }
 
@@ -1629,12 +1629,12 @@ private fun rememberOnlineActions(graph: AppGraph, navigator: Navigator): Online
                     val top = (graph.online.artist(artist.id) as? Outcome.Success)?.value?.tracks?.firstOrNull()
                     if (top != null && graph.playsRemotely(top)) {
                         graph.catalog.remember(listOf(top))
-                        controller.playCollection(listOf(top.id), 0, "${artist.name} radio", RemoteContext.ArtistRadio(artist.id))
+                        controller.playCollection(listOf(top.id), 0, "${artist.name} راديو", RemoteContext.ArtistRadio(artist.id))
                         navigator.showNowPlaying()
                         return@launch
                     }
                     val tracks = graph.recommendations.artistRadio(artist.id, artist.id.sourceId, RADIO_SIZE, emptySet())
-                    startRadio(tracks, "${artist.name} radio")
+                    startRadio(tracks, "${artist.name} راديو")
                 }
             }
 
@@ -1651,15 +1651,15 @@ private fun rememberOnlineActions(graph: AppGraph, navigator: Navigator): Online
             override fun startGenreRadio(genre: String) {
                 scope.launch {
                     val tracks = (graph.online.genre(genre, 0, RADIO_SIZE) as? Outcome.Success)?.value.orEmpty().shuffled()
-                    startRadio(tracks, "$genre radio")
+                    startRadio(tracks, "$genre راديو")
                 }
             }
 
             override fun share(track: Track) {
                 val link = track.source.providerUri ?: return
                 val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                    .putExtra(Intent.EXTRA_TEXT, "${track.title} by ${track.artistDisplay}\n$link")
-                context.startActivity(Intent.createChooser(send, "Share ${track.title}").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    .putExtra(Intent.EXTRA_TEXT, "${track.title} من ${track.artistDisplay}\n$link")
+                context.startActivity(Intent.createChooser(send, "مشاركة ${track.title}").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
 
             override val nowPlaying: StateFlow<Track?> = controller.snapshot

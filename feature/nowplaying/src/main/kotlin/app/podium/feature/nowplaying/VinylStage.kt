@@ -373,8 +373,8 @@ internal fun VinylStage(controller: PlaybackController, pulse: AudioPulse, vinyl
                 }
             }
             .semantics {
-                contentDescription = "Vinyl. $title, $artist"
-                customActions = listOf(CustomAccessibilityAction("Back to Now Playing") { close(); true })
+                contentDescription = "أسطوانة. $title، $artist"
+                customActions = listOf(CustomAccessibilityAction("العودة إلى قيد التشغيل") { close(); true })
             },
     ) {
         val geometry = remember(constraints.maxWidth, constraints.maxHeight, density) {

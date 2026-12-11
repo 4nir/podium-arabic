@@ -35,12 +35,12 @@ fun OnlinePlaylistsScreen(repository: OnlineRepository, navigate: (OnlinePlace) 
     val playlists by repository.playlists.collectAsStateWithLifecycle(initialValue = null)
     val list = playlists ?: return
     val entries = listOf(
-        OnlineEntry("New playlist", MenuPreview.None, leading = PodiumSymbol.Queue, chevron = true) {
+        OnlineEntry("قائمة جديدة", MenuPreview.None, leading = PodiumSymbol.Queue, chevron = true) {
             PendingPlaylist.tracks = emptyList()
             navigate(OnlinePlace.NamePlaylist())
         },
     ) + list.map { p ->
-        OnlineEntry(p.name, MenuPreview.None, value = if (p.trackCount == 1) "1 song" else "${p.trackCount} songs", key = "playlist:${p.id}") {
+        OnlineEntry(p.name, MenuPreview.None, value = if (p.trackCount == 1) "أغنية واحدة" else "${p.trackCount} أغنية", key = "playlist:${p.id}") {
             navigate(OnlinePlace.MyPlaylist(p.id, p.name))
         }
     }
@@ -86,7 +86,7 @@ fun OnlineMyPlaylistScreen(place: OnlinePlace.MyPlaylist, repository: OnlineRepo
             MineRow.Shuffle -> actions.shuffle(playable, name)
             MineRow.Rename -> navigate(OnlinePlace.NamePlaylist(place.id, name))
             MineRow.Delete -> overlayHost.show(
-                MenuSpec("Delete “$name”?", listOf(MenuAction("Delete playlist") { repository.deletePlaylist(place.id) }, MenuAction("Keep it") {})),
+                MenuSpec("حذف «$name»؟", listOf(MenuAction("حذف القائمة") { repository.deletePlaylist(place.id) }, MenuAction("الإبقاء عليها") {})),
             )
             is MineRow.Entry -> playable.indexOfFirst { it.id == row.entry.track.id }.takeIf { it >= 0 }?.let { actions.play(playable, it, name) }
             else -> Unit
@@ -99,10 +99,10 @@ fun OnlineMyPlaylistScreen(place: OnlinePlace.MyPlaylist, repository: OnlineRepo
                 MenuSpec(
                     track.title,
                     buildList {
-                        if (row.index > 0) add(MenuAction("Move up") { repository.movePlaylistEntry(place.id, row.entry.entryId, row.index - 1) })
-                        if (row.index < entries.lastIndex) add(MenuAction("Move down") { repository.movePlaylistEntry(place.id, row.entry.entryId, row.index + 1) })
-                        add(MenuAction("Remove from playlist") { repository.removeFromPlaylist(place.id, row.entry.entryId) })
-                        add(MenuAction("More…") { showTrackMenu(overlayHost, track, repository, actions, scope, navigate) })
+                        if (row.index > 0) add(MenuAction("أعلى") { repository.movePlaylistEntry(place.id, row.entry.entryId, row.index - 1) })
+                        if (row.index < entries.lastIndex) add(MenuAction("أسفل") { repository.movePlaylistEntry(place.id, row.entry.entryId, row.index + 1) })
+                        add(MenuAction("إزالة من القائمة") { repository.removeFromPlaylist(place.id, row.entry.entryId) })
+                        add(MenuAction("المزيد…") { showTrackMenu(overlayHost, track, repository, actions, scope, navigate) })
                     },
                 ),
             )
@@ -139,13 +139,13 @@ fun OnlineMyPlaylistScreen(place: OnlinePlace.MyPlaylist, repository: OnlineRepo
             MineRow.Header -> DetailHeader(
                 entries.firstNotNullOfOrNull { it.track.artwork?.uri },
                 name,
-                if (entries.size == 1) "1 song" else "${entries.size} songs",
-                listOf("Online playlist on this device"),
+                if (entries.size == 1) "أغنية واحدة" else "${entries.size} أغنية",
+                listOf("قائمة أونلاين على هذا الجهاز"),
             )
-            MineRow.Play -> MenuRow("Play", focused, leading = PodiumSymbol.Play, showChevron = false)
-            MineRow.Shuffle -> MenuRow("Shuffle", focused, leading = PodiumSymbol.Shuffle, showChevron = false)
-            MineRow.Rename -> MenuRow("Rename", focused, showChevron = true)
-            MineRow.Delete -> MenuRow("Delete playlist", focused, showChevron = false)
+            MineRow.Play -> MenuRow("تشغيل", focused, leading = PodiumSymbol.Play, showChevron = false)
+            MineRow.Shuffle -> MenuRow("خلط", focused, leading = PodiumSymbol.Shuffle, showChevron = false)
+            MineRow.Rename -> MenuRow("إعادة تسمية", focused, showChevron = true)
+            MineRow.Delete -> MenuRow("حذف القائمة", focused, showChevron = false)
             is MineRow.Entry -> OnlineTrackRow(row.entry.track, focused)
         }
     }
@@ -194,11 +194,11 @@ fun OnlineNamePlaylistScreen(place: OnlinePlace.NamePlaylist, repository: Online
         if (row == "field") {
             NameField(name, { name = it }, fieldFocus, save)
         } else {
-            MenuRow(if (place.playlistId == null) "Create playlist" else "Save name", focused, enabled = name.isNotBlank(), showChevron = false)
+            MenuRow(if (place.playlistId == null) "إنشاء قائمة" else "حفظ الاسم", focused, enabled = name.isNotBlank(), showChevron = false)
         }
     }
 }
 
 @Composable
 private fun NameField(value: String, onChange: (String) -> Unit, focus: FocusRequester, onDone: () -> Unit) =
-    SearchField(value, onChange, focus, onDone, placeholder = "Playlist name", description = "Playlist name", search = false)
+    SearchField(value, onChange, focus, onDone, placeholder = "اسم القائمة", description = "اسم القائمة", search = false)

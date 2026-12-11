@@ -80,11 +80,11 @@ private sealed interface UpNextRow {
 }
 
 private fun headerFor(origin: QueueOrigin, context: String?): String = when (origin) {
-    QueueOrigin.PLAY_NEXT -> "Playing next"
-    QueueOrigin.USER_QUEUED -> "Your queue"
-    QueueOrigin.CONTEXT -> context?.let { "Continuing from $it" } ?: "Continuing"
-    QueueOrigin.RADIO -> context?.let { "From $it" } ?: "Radio"
-    QueueOrigin.AUTOPLAY -> "Autoplay"
+    QueueOrigin.PLAY_NEXT -> "يُشغّل بعدها"
+    QueueOrigin.USER_QUEUED -> "قائمتك"
+    QueueOrigin.CONTEXT -> context?.let { "متابعة من $it" } ?: "متابعة"
+    QueueOrigin.RADIO -> context?.let { "من $it" } ?: "راديو"
+    QueueOrigin.AUTOPLAY -> "التشغيل التلقائي"
 }
 
 /**
@@ -117,10 +117,10 @@ fun UpNextScreen(controller: PlaybackController) {
     val readOnly = queue.readOnly || remoteOwner != null
     val rows = buildList {
         if (remoteOwner != null) {
-            if (snapshot.canResumeLocal) add(UpNextRow.Action("Back to my music", "back-local") { controller.resumeLocal() })
-            add(UpNextRow.Action("Open ${remoteOwner.displayName}", "open-remote") { controller.openRemoteApp() })
+            if (snapshot.canResumeLocal) add(UpNextRow.Action("العودة إلى موسيقاي", "back-local") { controller.resumeLocal() })
+            add(UpNextRow.Action("فتح ${remoteOwner.displayName}", "open-remote") { controller.openRemoteApp() })
             if (queue.hidden) {
-                add(UpNextRow.Note("${remoteOwner.displayName} keeps what's next to itself.", "remote-hidden"))
+                add(UpNextRow.Note("${remoteOwner.displayName} يحتفظ بما سيأتي عنده.", "remote-hidden"))
                 return@buildList
             }
         } else {
@@ -128,7 +128,7 @@ fun UpNextScreen(controller: PlaybackController) {
             add(UpNextRow.Repeat)
         }
         shown.entries.getOrNull(shown.currentIndex)?.let {
-            add(UpNextRow.Header("Now playing", "h-now"))
+            add(UpNextRow.Header("قيد التشغيل", "h-now"))
             add(UpNextRow.Entry(it))
         }
         val sections = shown.sections
@@ -161,14 +161,14 @@ fun UpNextScreen(controller: PlaybackController) {
                 MenuSpec(
                     entry.title,
                     listOf(
-                        MenuAction("Play next") { controller.move(entry.uid, queue.currentIndex + 1) },
-                        MenuAction("Move", enabled = queue.upNext.size > 1) {
+                        MenuAction("شغّلها بعدها") { controller.move(entry.uid, queue.currentIndex + 1) },
+                        MenuAction("نقل", enabled = queue.upNext.size > 1) {
                             // Picked up (D-105).
                             haptics.dragStart()
                             moving = entry.uid
                             moveTo = queue.entries.indexOfFirst { it.uid == entry.uid }
                         },
-                        MenuAction("Remove from Up Next") { controller.remove(setOf(entry.uid)) },
+                        MenuAction("إزالة من التالي") { controller.remove(setOf(entry.uid)) },
                     ),
                 ),
             )
@@ -222,18 +222,18 @@ fun UpNextScreen(controller: PlaybackController) {
         modifier = Modifier.fillMaxSize(),
     ) { row, _, focused ->
         when (row) {
-            UpNextRow.Shuffle -> MenuRow("Shuffle", focused, value = if (snapshot.shuffleEnabled) "On" else "Off", showChevron = false)
+            UpNextRow.Shuffle -> MenuRow("خلط", focused, value = if (snapshot.shuffleEnabled) "مفتوح" else "مغلق", showChevron = false)
             UpNextRow.Repeat -> MenuRow(
-                "Repeat",
+                "تكرار",
                 focused,
                 value = when (snapshot.repeatMode) {
-                    RepeatMode.OFF -> "Off"
-                    RepeatMode.ALL -> "All"
-                    RepeatMode.ONE -> "One"
+                    RepeatMode.OFF -> "مغلق"
+                    RepeatMode.ALL -> "الكل"
+                    RepeatMode.ONE -> "واحدة"
                 },
                 showChevron = false,
             )
-            UpNextRow.Empty -> MenuRow("Nothing up next", focused = false, showChevron = false, enabled = false)
+            UpNextRow.Empty -> MenuRow("لا شيء في التالي", focused = false, showChevron = false, enabled = false)
             is UpNextRow.Action -> MenuRow(row.label, focused, showChevron = false)
             is UpNextRow.Note -> SectionHeader(row.text)
             is UpNextRow.Header -> SectionHeader(row.text)
@@ -251,8 +251,8 @@ fun UpNextScreen(controller: PlaybackController) {
                         artworkUri = row.entry.artworkUri,
                         trailing = formatDuration(row.entry.durationMs),
                         note = when (uid) {
-                            moving -> "Turn to move, press to place"
-                            dragging -> "Drag to move"
+                            moving -> "أدر للنقل، اضغط للتثبيت"
+                            dragging -> "اسحب للنقل"
                             else -> null
                         },
                         active = row.entry.isCurrent,
@@ -365,10 +365,10 @@ private fun DragHandle(
                 }
             }
             .semantics {
-                contentDescription = "Reorder $title"
+                contentDescription = "إعادة ترتيب $title"
                 customActions = listOf(
-                    CustomAccessibilityAction("Move up") { onMove(-1); true },
-                    CustomAccessibilityAction("Move down") { onMove(1); true },
+                    CustomAccessibilityAction("أعلى") { onMove(-1); true },
+                    CustomAccessibilityAction("أسفل") { onMove(1); true },
                 )
             },
         contentAlignment = Alignment.Center,

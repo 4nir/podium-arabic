@@ -169,9 +169,9 @@ fun deviceGlassTier(): GlassTier = when {
  * [PaperColors], which Custom builds its light-ink display from and Classic lyrics use for their paper.
  */
 enum class DisplayTheme(val label: String) {
-    GLASS("Glass"),
-    CARBON("Carbon"),
-    CUSTOM("Custom"),
+    GLASS("زجاج"),
+    CARBON("كربون"),
+    CUSTOM("مخصص"),
     ;
 
     val isIndustrial: Boolean get() = this != GLASS

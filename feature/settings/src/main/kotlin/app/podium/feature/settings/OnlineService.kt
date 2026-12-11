@@ -96,10 +96,10 @@ interface OnlineServiceSettings {
 /** What the Settings row says about the service. */
 fun onlineServiceSummary(state: OnlineServiceState?): String? = when {
     state == null -> null
-    !state.enabled -> "Off"
+    !state.enabled -> "مغلق"
     state.account is ServiceAccount.SignedIn -> state.account.name
-    state.account is ServiceAccount.Expired -> "Sign in again"
-    else -> "On"
+    state.account is ServiceAccount.Expired -> "سجّل الدخول مجددًا"
+    else -> "مفتوح"
 }
 
 private enum class ServiceRow { Enabled, Account, Channel, App, Control, AfterChoosing, Basis }
@@ -120,7 +120,7 @@ fun OnlineServiceScreen(settings: OnlineServiceSettings, onChannels: () -> Unit 
     if (state == null) {
         val insets = LocalScreenInsets.current
         Box(Modifier.fillMaxSize().padding(top = insets.top, bottom = insets.bottom), contentAlignment = Alignment.Center) {
-            MessageState(PodiumSymbol.Offline, "No online music", "This version of Podium has no online music service.")
+            MessageState(PodiumSymbol.Offline, "لا موسيقى أونلاين", "هذه النسخة من Podium ليس فيها خدمة موسيقى أونلاين.")
         }
         return
     }
@@ -141,15 +141,15 @@ fun OnlineServiceScreen(settings: OnlineServiceSettings, onChannels: () -> Unit 
                 MenuSpec(
                     a.name,
                     listOf(
-                        MenuAction("Switch channel") { onChannels() },
-                        MenuAction("Switch account") { settings.signOut(); settings.signIn() },
-                        MenuAction("Sign out") {
+                        MenuAction("تبديل القناة") { onChannels() },
+                        MenuAction("تبديل الحساب") { settings.signOut(); settings.signIn() },
+                        MenuAction("تسجيل الخروج") {
                             overlay.show(
                                 MenuSpec(
-                                    "Sign out of ${state.name}?",
+                                    "تسجيل الخروج من ${state.name}?",
                                     listOf(
-                                        MenuAction("Sign out") { settings.signOut() },
-                                        MenuAction("Stay signed in") {},
+                                        MenuAction("تسجيل الخروج") { settings.signOut() },
+                                        MenuAction("البقاء مسجلًا") {},
                                     ),
                                 ),
                             )
@@ -183,11 +183,11 @@ fun OnlineServiceScreen(settings: OnlineServiceSettings, onChannels: () -> Unit 
             ServiceRow.Account -> accountMenu()
             ServiceRow.Control -> overlay.show(
                 MenuSpec(
-                    "Media controls",
+                    "أدوات التحكم بالوسائط",
                     listOf(
-                        MenuAction("Open the setting") { settings.allowControl() },
+                        MenuAction("افتح الإعداد") { settings.allowControl() },
                         // Android 13+ guards this setting for apps not installed from a store.
-                        MenuAction("If it's restricted: App info, then allow restricted settings") { settings.openAppInfo() },
+                        MenuAction("إذا كان مقيّدًا: معلومات التطبيق، ثم اسمح بالإعدادات المقيّدة") { settings.openAppInfo() },
                     ),
                 ),
             )
@@ -207,38 +207,38 @@ fun OnlineServiceScreen(settings: OnlineServiceSettings, onChannels: () -> Unit 
         modifier = Modifier.fillMaxSize(),
     ) { row, _, focused ->
         when (row) {
-            ServiceRow.Enabled -> MenuRow("Online music", focused, value = if (state.enabled) "On" else "Off", showChevron = false)
+            ServiceRow.Enabled -> MenuRow("الموسيقى أونلاين", focused, value = if (state.enabled) "مفتوح" else "مغلق", showChevron = false)
             ServiceRow.Account -> MenuRow(
-                "Account",
+                "الحساب",
                 focused,
                 value = when (val a = state.account) {
                     is ServiceAccount.SignedIn -> a.name
-                    ServiceAccount.SigningIn -> "Signing in"
-                    ServiceAccount.Expired -> "Sign in again"
-                    else -> "Sign in"
+                    ServiceAccount.SigningIn -> "جارٍ تسجيل الدخول"
+                    ServiceAccount.Expired -> "سجّل الدخول مجددًا"
+                    else -> "تسجيل الدخول"
                 },
                 enabled = state.enabled,
             )
             ServiceRow.Channel -> MenuRow(
-                "Channel",
+                "القناة",
                 focused,
                 value = when {
-                    state.switchingTo != null -> "Switching"
-                    else -> state.channels.firstOrNull { it.selected }?.name ?: "Choose"
+                    state.switchingTo != null -> "جارٍ التبديل"
+                    else -> state.channels.firstOrNull { it.selected }?.name ?: "اختر"
                 },
                 enabled = state.enabled,
             )
-            ServiceRow.App -> MenuRow(state.app?.name.orEmpty(), focused, value = if (state.app?.installed == true) "Installed" else "Install")
+            ServiceRow.App -> MenuRow(state.app?.name.orEmpty(), focused, value = if (state.app?.installed == true) "مثبّت" else "تثبيت")
             ServiceRow.Control -> MenuRow(
-                "Media controls",
+                "أدوات التحكم بالوسائط",
                 focused,
-                value = if (state.app?.controlAllowed == true) "Allowed" else "Allow",
+                value = if (state.app?.controlAllowed == true) "مسموح" else "اسمح",
                 showChevron = state.app?.controlAllowed != true,
             )
             ServiceRow.AfterChoosing -> MenuRow(
-                "After choosing a song",
+                "بعد اختيار أغنية",
                 focused,
-                value = if (state.stayInPodium) "Stay here" else "Show ${state.app?.name.orEmpty()}",
+                value = if (state.stayInPodium) "ابقَ هنا" else "إظهار ${state.app?.name.orEmpty()}",
                 showChevron = false,
             )
             ServiceRow.Basis -> MenuRow(state.basisNote.orEmpty(), focused, enabled = false, showChevron = false)
@@ -259,9 +259,9 @@ fun ServiceChannelScreen(settings: OnlineServiceSettings) {
     val state = current
     val channels = state?.channels.orEmpty()
     val problem = state?.channelProblem ?: state?.channelListProblem ?: when {
-        state?.channelsLoading == true && channels.isEmpty() -> "Asking for this account's channels…"
+        state?.channelsLoading == true && channels.isEmpty() -> "جارٍ طلب قنوات هذا الحساب…"
         state?.channelsLoading != true && channels.size == 1 ->
-            "Only ${channels.single().name} came back for this account. If your channel is missing, check on YouTube that it belongs to this Google account, then come back."
+            "رجعت فقط ${channels.single().name} لهذا الحساب. إذا كانت قناتك غير موجودة، تحقق في YouTube أنها تتبع حساب Google هذا، ثم عد."
         else -> null
     }
     val focus = rememberFocusListState("online-channel")
@@ -293,7 +293,7 @@ fun ServiceChannelScreen(settings: OnlineServiceSettings) {
             MenuRow(
                 channel.name,
                 focused,
-                value = if (state?.switchingTo == channel.id) "Switching" else channel.detail,
+                value = if (state?.switchingTo == channel.id) "جارٍ التبديل" else channel.detail,
                 selected = channel.selected,
                 showChevron = false,
             )

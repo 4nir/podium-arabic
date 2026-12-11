@@ -235,7 +235,7 @@ fun ScreenHeader(
                             ink,
                             Modifier
                                 .graphicsLayer { alpha = light.value }
-                                .semantics { contentDescription = if (now) "Playing" else "Paused" },
+                                .semantics { contentDescription = if (now) "قيد التشغيل" else "متوقف مؤقتًا" },
                             size = 14.dp,
                             weight = 700,
                             filled = true,
@@ -262,7 +262,7 @@ fun ScreenHeader(
                     }
                     .semantics {
                         role = Role.Button
-                        contentDescription = "Back"
+                        contentDescription = "رجوع"
                     },
                 contentAlignment = Alignment.Center,
             ) {

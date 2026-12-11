@@ -120,33 +120,33 @@ object SleepTimerText {
 
     /** A countdown choice: "15 minutes", "1 hour", "1 hour 30 minutes". */
     fun choice(minutes: Int): String = when {
-        minutes < 60 -> "$minutes minutes"
-        minutes % 60 == 0 -> if (minutes == 60) "1 hour" else "${minutes / 60} hours"
-        else -> "${minutes / 60} hour ${minutes % 60} minutes"
+        minutes < 60 -> "$minutes دقيقة"
+        minutes % 60 == 0 -> if (minutes == 60) "ساعة واحدة" else "${minutes / 60} ساعة"
+        else -> "${minutes / 60} ساعة و${minutes % 60} دقيقة"
     }
 
     /** The timer at a glance (a Settings value): "Off", "23 min left", "After this song". */
     fun summary(state: SleepTimerState, remainingMs: Long?): String = when (state) {
-        SleepTimerState.Off -> "Off"
+        SleepTimerState.Off -> "مغلق"
         is SleepTimerState.Counting -> left(remainingMs ?: 0)
-        SleepTimerState.EndOfSong -> "After this song"
-        SleepTimerState.EndOfAlbum -> "After this album"
+        SleepTimerState.EndOfSong -> "بعد هذه الأغنية"
+        SleepTimerState.EndOfAlbum -> "بعد هذا الألبوم"
     }
 
     /** What Now Playing says while the timer is set; null when it's off. */
     fun note(state: SleepTimerState, remainingMs: Long?): String? = when (state) {
         SleepTimerState.Off -> null
-        is SleepTimerState.Counting -> "Music stops in ${minutesLeft(remainingMs ?: 0)}"
-        SleepTimerState.EndOfSong -> "Music stops after this song"
-        SleepTimerState.EndOfAlbum -> "Music stops after this album"
+        is SleepTimerState.Counting -> "تتوقف الموسيقى بعد ${minutesLeft(remainingMs ?: 0)}"
+        SleepTimerState.EndOfSong -> "تتوقف الموسيقى بعد هذه الأغنية"
+        SleepTimerState.EndOfAlbum -> "تتوقف الموسيقى بعد هذا الألبوم"
     }
 
-    private fun left(ms: Long): String = if (ms < 60_000) "Under a minute left" else "${minutesLeft(ms)} left"
+    private fun left(ms: Long): String = if (ms < 60_000) "أقل من دقيقة متبقية" else "${minutesLeft(ms)} متبقية"
 
     /** Rounded up, so "1 min" lasts until the last minute is over. */
     private fun minutesLeft(ms: Long): String {
-        if (ms < 60_000) return "under a minute"
+        if (ms < 60_000) return "أقل من دقيقة"
         val minutes = ((ms + 59_999) / 60_000).toInt()
-        return if (minutes == 1) "1 min" else "$minutes min"
+        return if (minutes == 1) "دقيقة" else "$minutes دقيقة"
     }
 }

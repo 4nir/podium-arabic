@@ -38,15 +38,15 @@ fun OnlineLibraryScreen(repository: OnlineRepository, actions: OnlineActions, na
     val account = status?.account
     val canLibrary = status?.canLibrary == true
     val entries = buildList {
-        add(OnlineEntry("Liked songs", if (liked.isEmpty()) MenuPreview.None else MenuPreview.Artwork(covers(liked)), value = liked.size.takeIf { it > 0 }?.toString()) { navigate(OnlinePlace.Liked) })
+        add(OnlineEntry("الأغاني المعجب بها", if (liked.isEmpty()) MenuPreview.None else MenuPreview.Artwork(covers(liked)), value = liked.size.takeIf { it > 0 }?.toString()) { navigate(OnlinePlace.Liked) })
         if (canLibrary) {
-            add(OnlineEntry("Playlists", MenuPreview.None, leading = PodiumSymbol.PlaylistPlay) { navigate(OnlinePlace.LibraryPlaylists) })
-            add(OnlineEntry("Albums", MenuPreview.None, leading = PodiumSymbol.Album) { navigate(OnlinePlace.LibraryAlbums) })
-            add(OnlineEntry("Artists", MenuPreview.None, leading = PodiumSymbol.Person) { navigate(OnlinePlace.LibraryArtists) })
+            add(OnlineEntry("قوائم التشغيل", MenuPreview.None, leading = PodiumSymbol.PlaylistPlay) { navigate(OnlinePlace.LibraryPlaylists) })
+            add(OnlineEntry("الألبومات", MenuPreview.None, leading = PodiumSymbol.Album) { navigate(OnlinePlace.LibraryAlbums) })
+            add(OnlineEntry("الفنانون", MenuPreview.None, leading = PodiumSymbol.Person) { navigate(OnlinePlace.LibraryArtists) })
         }
-        add(OnlineEntry(if (canLibrary) "On this phone" else "Playlists", MenuPreview.None, value = playlists.size.takeIf { it > 0 }?.toString()) { navigate(OnlinePlace.Playlists) })
+        add(OnlineEntry(if (canLibrary) "على هذا الهاتف" else "قوائم التشغيل", MenuPreview.None, value = playlists.size.takeIf { it > 0 }?.toString()) { navigate(OnlinePlace.Playlists) })
         if (account != null && !account.signedIn) {
-            add(OnlineEntry(if (account.state == AccountState.EXPIRED) "Sign in again" else "Sign in for your library", MenuPreview.None, leading = PodiumSymbol.Person, chevron = false) { actions.signIn() })
+            add(OnlineEntry(if (account.state == AccountState.EXPIRED) "سجّل الدخول مجددًا" else "سجّل الدخول لمكتبتك", MenuPreview.None, leading = PodiumSymbol.Person, chevron = false) { actions.signIn() })
         }
     }
     OnlinePaperMenu(entries, "online-library")
@@ -58,7 +58,7 @@ fun OnlineLibraryPlaylistsScreen(repository: OnlineRepository, navigate: (Online
         stateKey = "online-library-playlists",
         load = repository::libraryPlaylists,
         key = { it.id.value },
-        empty = "No playlists yet" to "Playlists you make or save appear here.",
+        empty = "لا قوائم بعد" to "القوائم التي تصنعها أو تحفظها تظهر هنا.",
         preview = { MenuPreview.Artwork(listOfNotNull(it.artwork?.uri)) },
         onOpen = { navigate(OnlinePlace.Collection(it.id, it.title, it.isAlbum)) },
     ) { p, focused -> TrackRow(p.title, p.ownerName, focused, p.artwork?.uri, trailing = p.trackCount?.toString()) }
@@ -69,7 +69,7 @@ fun OnlineLibraryAlbumsScreen(repository: OnlineRepository, navigate: (OnlinePla
         stateKey = "online-library-albums",
         load = repository::libraryAlbums,
         key = { it.id.value },
-        empty = "No albums yet" to "Albums you save appear here.",
+        empty = "لا ألبومات بعد" to "الألبومات التي تحفظها تظهر هنا.",
         preview = { MenuPreview.Artwork(listOfNotNull(it.artwork?.uri)) },
         onOpen = { navigate(OnlinePlace.Collection(PlaylistId(it.id.value), it.title, isAlbum = true)) },
     ) { a, focused -> TrackRow(a.title, a.artistDisplay, focused, a.artwork?.uri, trailing = a.year?.toString()) }
@@ -80,7 +80,7 @@ fun OnlineLibraryArtistsScreen(repository: OnlineRepository, navigate: (OnlinePl
         stateKey = "online-library-artists",
         load = repository::libraryArtists,
         key = { it.id.value },
-        empty = "No artists yet" to "Artists of the songs you like appear here.",
+        empty = "لا فنانين بعد" to "فنانو الأغاني التي تعجبك يظهرون هنا.",
         preview = { a -> a.artwork?.uri?.let { MenuPreview.Artwork(listOf(it), round = true) } ?: MenuPreview.None },
         onOpen = { navigate(OnlinePlace.Artist(it.id, it.name)) },
     ) { a, focused -> OnlineArtistRow(a, focused) }
@@ -178,7 +178,7 @@ fun OnlineAccountHistoryScreen(repository: OnlineRepository, actions: OnlineActi
     val activate: (Int) -> Unit = { i ->
         when (val row = rows.getOrNull(i)) {
             HistoryRow.PlayedHere -> navigate(OnlinePlace.Recent)
-            is HistoryRow.Song -> playable.indexOfFirst { it.id == row.track.id }.takeIf { it >= 0 }?.let { actions.play(playable, it, "History") }
+            is HistoryRow.Song -> playable.indexOfFirst { it.id == row.track.id }.takeIf { it >= 0 }?.let { actions.play(playable, it, "السجل") }
             else -> Unit
         }
     }
@@ -220,7 +220,7 @@ fun OnlineAccountHistoryScreen(repository: OnlineRepository, actions: OnlineActi
         modifier = Modifier.fillMaxSize(),
     ) { row, _, focused ->
         when (row) {
-            HistoryRow.PlayedHere -> MenuRow("Played on Podium", focused, leading = PodiumSymbol.Queue)
+            HistoryRow.PlayedHere -> MenuRow("شُغّلت على Podium", focused, leading = PodiumSymbol.Queue)
             is HistoryRow.Period -> SectionLabel(row.label)
             is HistoryRow.Song -> OnlineTrackRow(row.track, focused, liked = row.track.id in likedIds)
         }

@@ -114,7 +114,7 @@ fun StickerEditor(store: StickerStore, editor: StickerEditorState, modifier: Mod
     Canvas(
         modifier
             .fillMaxSize()
-            .semantics { contentDescription = "Your Podium's stickers. Drag one to move it; two fingers resize and turn it." }
+            .semantics { contentDescription = "ملصقات Podium. اسحب أحدها لنقله؛ إصبعان لتغيير حجمه وتدويره." }
             .pointerInput(store, editor) {
                 awaitEachGesture {
                     val down = awaitFirstDown()

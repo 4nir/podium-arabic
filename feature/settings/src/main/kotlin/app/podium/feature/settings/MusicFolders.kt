@@ -111,7 +111,7 @@ fun MusicFoldersScreen(settings: MusicFolderSettings, path: String, onOpen: (Str
     if (list == null) {
         val insets = LocalScreenInsets.current
         Box(Modifier.fillMaxSize().padding(top = insets.top, bottom = insets.bottom), contentAlignment = Alignment.Center) {
-            MessageState(PodiumSymbol.Library, "No folders to choose yet", "Allow music access from Home, then come back.")
+            MessageState(PodiumSymbol.Library, "لا مجلدات للاختيار بعد", "اسمح بالوصول إلى الموسيقى من الشاشة الرئيسية، ثم عد.")
         }
         return
     }
@@ -133,14 +133,14 @@ fun MusicFoldersScreen(settings: MusicFolderSettings, path: String, onOpen: (Str
     ) { row, _, focused ->
         when (row) {
             FolderRow.All -> MenuRow(
-                "All folders",
+                "كل المجلدات",
                 focused,
-                value = if (selection == FolderSelection.Everything) "On" else songCount(songsIncluded(list, selection)),
+                value = if (selection == FolderSelection.Everything) "مفتوح" else songCount(songsIncluded(list, selection)),
                 showChevron = false,
                 selected = selection == FolderSelection.Everything,
             )
             is FolderRow.Here -> MenuRow(
-                "All of ${row.name}",
+                "كل ${row.name}",
                 focused,
                 showChevron = false,
                 leadingContent = { ChoiceBox(selection.includes(row.path), selection.isMixedBelow(row.path)) },
@@ -156,7 +156,7 @@ fun MusicFoldersScreen(settings: MusicFolderSettings, path: String, onOpen: (Str
     }
 }
 
-private fun songCount(n: Int) = if (n == 1) "1 song" else "$n songs"
+private fun songCount(n: Int) = if (n == 1) "أغنية واحدة" else "$n أغنية"
 
 /** A small square: filled when read, empty when skipped, half when some of it is read. */
 @Composable

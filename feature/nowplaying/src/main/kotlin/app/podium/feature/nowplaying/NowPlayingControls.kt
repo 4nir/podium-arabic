@@ -244,7 +244,7 @@ internal fun NowPlayingProgress(p: NowPlayingParts) {
     ) { state ->
         when (state) {
             ProgressShows.Volume -> Row(
-                Modifier.fillMaxSize().semantics { contentDescription = "Volume" },
+                Modifier.fillMaxSize().semantics { contentDescription = "مستوى الصوت" },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Symbol(PodiumSymbol.VolumeDown, colors.labelSecondary, size = 18.dp, weight = 600)
@@ -288,7 +288,7 @@ private fun SeekRule(p: NowPlayingParts, position: () -> Float, seekable: Boolea
             .then(
                 if (!seekable) Modifier else Modifier.pointerSeek { f -> p.controller.seekTo((f * duration).toLong().coerceIn(0, duration)) },
             )
-            .semantics { contentDescription = "Song position" },
+            .semantics { contentDescription = "موضع الأغنية" },
         contentAlignment = Alignment.Center,
     ) {
         ProgressBar(position, running = p.snapshot.status == PlaybackStatus.Playing, emphasized = p.mode == WheelMode.Scrub)
@@ -332,7 +332,7 @@ private fun NowPlayingTimes(p: NowPlayingParts) {
         Spacer(Modifier.weight(1f))
         BasicText(
             // A live station has no end: it says so where the time left would be (D-90).
-            if (p.item.kind == MediaKind.LIVE) "Live" else "−" + (formatDuration((duration - position).coerceAtLeast(0)) ?: "0:00"),
+            if (p.item.kind == MediaKind.LIVE) "مباشر" else "−" + (formatDuration((duration - position).coerceAtLeast(0)) ?: "0:00"),
             style = style.copy(textAlign = TextAlign.End),
         )
     }
@@ -355,9 +355,9 @@ internal fun NowPlayingTransport(p: NowPlayingParts, modifier: Modifier = Modifi
         // The group's own proportions, narrowed to fit a slim column (landscape) — never clipped.
         val scale = ((maxWidth - KeyGap * 2) / (SideKeyWidth * 2 + orb)).coerceAtMost(1f)
         Row(horizontalArrangement = Arrangement.spacedBy(KeyGap), verticalAlignment = Alignment.CenterVertically) {
-            TransportKey(PodiumSymbol.Previous, "Previous track", controls.previous, leading = true, SideKeyWidth * scale, height, p.touched, controller::previous)
+            TransportKey(PodiumSymbol.Previous, "الأغنية السابقة", controls.previous, leading = true, SideKeyWidth * scale, height, p.touched, controller::previous)
             OrbKey(p, orb * scale)
-            TransportKey(PodiumSymbol.Next, "Next track", controls.next, leading = false, SideKeyWidth * scale, height, p.touched, controller::next)
+            TransportKey(PodiumSymbol.Next, "الأغنية التالية", controls.next, leading = false, SideKeyWidth * scale, height, p.touched, controller::next)
         }
     }
 }

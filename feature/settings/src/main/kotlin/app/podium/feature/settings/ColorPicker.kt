@@ -80,9 +80,9 @@ internal data class Hsv(val hue: Float, val saturation: Float, val brightness: F
 
 /** The three bars of the picker; the Wheel turns the chosen one. */
 internal enum class ColorChannel(val label: String, val step: Float) {
-    HUE("Hue", 1f / 90f),
-    SATURATION("Saturation", 0.02f),
-    BRIGHTNESS("Brightness", 0.02f),
+    HUE("درجة اللون", 1f / 90f),
+    SATURATION("التشبّع", 0.02f),
+    BRIGHTNESS("السطوع", 0.02f),
 }
 
 internal fun hsvToArgb(hue: Float, saturation: Float, brightness: Float): Int {

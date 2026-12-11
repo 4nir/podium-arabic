@@ -5,6 +5,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -33,6 +36,15 @@ enum class PodiumSymbol(val codePoint: Int) {
     // Added 2026-10-06 (the Podium keyboard, D-45): outline only.
     Backspace(0xe14a), Shift(0xe5f2), CapsLock(0xe318), KeyboardHide(0xe31a), Return(0xe31b),
 }
+
+/**
+ * Symbols that point somewhere, mirrored in a right-to-left layout (the Arabic build): a chevron or a
+ * skip arrow must lead the way it reads, not the way Latin does.
+ */
+internal val DirectionalSymbols = setOf(
+    PodiumSymbol.ChevronRight, PodiumSymbol.ChevronLeft, PodiumSymbol.Next, PodiumSymbol.Previous,
+    PodiumSymbol.FastForward, PodiumSymbol.Rewind, PodiumSymbol.Backspace,
+)
 
 /** Symbols the filled instance doesn't carry (drawn outlined whatever is asked). */
 internal val OutlineOnly = setOf(
@@ -82,9 +94,10 @@ fun Symbol(
 ) {
     val density = LocalDensity.current
     val opsz = size.value.toInt().coerceIn(20, 48)
+    val mirror = LocalLayoutDirection.current == LayoutDirection.Rtl && symbol in DirectionalSymbols
     BasicText(
         text = String(Character.toChars(symbol.codePoint)),
-        modifier = modifier,
+        modifier = if (mirror) modifier.graphicsLayer { scaleX = -1f } else modifier,
         style = TextStyle(
             fontFamily = symbolFamily(weight, filled && symbol !in OutlineOnly, opsz),
             fontSize = with(density) { size.toSp() },

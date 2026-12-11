@@ -121,19 +121,19 @@ interface CustomSourcesSettings {
 
 /** What the Settings row says. */
 fun customSourcesSummary(sources: List<CustomSourceState>): String = when {
-    sources.isEmpty() -> "None"
-    sources.none { it.enabled } -> "Off"
+    sources.isEmpty() -> "بلا"
+    sources.none { it.enabled } -> "مغلق"
     sources.size == 1 -> sources.single().name
-    else -> "${sources.count { it.enabled }} of ${sources.size} on"
+    else -> "${sources.count { it.enabled }} من ${sources.size} مفتوح"
 }
 
 /** What a source's row says about it. */
 fun customSourceSummary(source: CustomSourceState): String = when {
-    !source.enabled -> "Off"
+    !source.enabled -> "مغلق"
     else -> when (source.status) {
-        CustomSourceStatus.Ready -> "On"
-        CustomSourceStatus.Checking -> "Checking"
-        is CustomSourceStatus.Problem -> "Not answering"
+        CustomSourceStatus.Ready -> "مفتوح"
+        CustomSourceStatus.Checking -> "جارٍ الفحص"
+        is CustomSourceStatus.Problem -> "لا يستجيب"
     }
 }
 
@@ -168,12 +168,12 @@ fun CustomSourcesScreen(settings: CustomSourcesSettings, onAdd: () -> Unit, onOp
         modifier = Modifier.fillMaxSize(),
     ) { row, _, focused ->
         when (row) {
-            ADD_ROW -> MenuRow("Add a source", focused)
+            ADD_ROW -> MenuRow("إضافة مصدر", focused)
             ABOUT_ROW -> MenuRow(
                 if (sources.isEmpty()) {
-                    "For your own streams, like lossless audio. A song plays from one when it has the exact same recording."
+                    "لبثّك الخاص، مثل الصوت بلا فقد. تُشغَّل الأغنية من أحدها عندما تكون نفس التسجيل بالضبط."
                 } else {
-                    "A song plays from the first that has the exact same recording, and otherwise as usual."
+                    "تُشغَّل الأغنية من أول مصدر يملك نفس التسجيل بالضبط، وإلا فكالمعتاد."
                 },
                 focused,
                 enabled = false,
@@ -257,10 +257,10 @@ fun CustomSourceScreen(settings: CustomSourcesSettings, id: String, onEditText: 
             }
             SourceRow.Remove -> overlay.show(
                 MenuSpec(
-                    "Remove ${source.name}?",
+                    "إزالة ${source.name}?",
                     listOf(
-                        MenuAction("Remove") { settings.remove(id) },
-                        MenuAction("Keep it") {},
+                        MenuAction("إزالة") { settings.remove(id) },
+                        MenuAction("الإبقاء عليها") {},
                     ),
                 ),
             )
@@ -279,26 +279,26 @@ fun CustomSourceScreen(settings: CustomSourcesSettings, id: String, onEditText: 
         modifier = Modifier.fillMaxSize(),
     ) { line, _, focused ->
         when (line.row) {
-            SourceRow.Enabled -> MenuRow("Use this source", focused, value = if (source.enabled) "On" else "Off", showChevron = false)
+            SourceRow.Enabled -> MenuRow("استخدم هذا المصدر", focused, value = if (source.enabled) "مفتوح" else "مغلق", showChevron = false)
             SourceRow.Option -> {
                 val option = line.option!!
                 MenuRow(option.label, focused, value = option.valueLabel, showChevron = option.kind != CustomSourceOption.Kind.TOGGLE)
             }
-            SourceRow.MoveUp -> MenuRow("Move up", focused, value = "Asked ${ordinal(index + 1)}", enabled = index > 0, showChevron = false)
-            SourceRow.MoveDown -> MenuRow("Move down", focused, enabled = index < sources.lastIndex, showChevron = false)
+            SourceRow.MoveUp -> MenuRow("أعلى", focused, value = "الترتيب ${index + 1}", enabled = index > 0, showChevron = false)
+            SourceRow.MoveDown -> MenuRow("أسفل", focused, enabled = index < sources.lastIndex, showChevron = false)
             SourceRow.Check -> MenuRow(
-                "Check now",
+                "تحقق الآن",
                 focused,
                 value = when (source.status) {
-                    CustomSourceStatus.Checking -> "Checking"
-                    CustomSourceStatus.Ready -> "Answering"
+                    CustomSourceStatus.Checking -> "جارٍ الفحص"
+                    CustomSourceStatus.Ready -> "يستجيب"
                     is CustomSourceStatus.Problem -> null
                 },
                 showChevron = false,
             )
             SourceRow.Status -> MenuRow((source.status as? CustomSourceStatus.Problem)?.message.orEmpty(), focused, enabled = false, showChevron = false)
-            SourceRow.Address -> MenuRow("Address", focused, value = source.host, enabled = false, showChevron = false)
-            SourceRow.Remove -> MenuRow("Remove", focused, showChevron = false)
+            SourceRow.Address -> MenuRow("العنوان", focused, value = source.host, enabled = false, showChevron = false)
+            SourceRow.Remove -> MenuRow("إزالة", focused, showChevron = false)
         }
     }
 }
@@ -336,10 +336,10 @@ fun AddCustomSourceScreen(settings: CustomSourcesSettings, onAdded: (String) -> 
                 is AddSourceResult.Added -> onAdded(result.id)
                 AddSourceResult.NeedsLocalConsent -> overlay.show(
                     MenuSpec(
-                        "This server is on your network and doesn't use encryption. Connect anyway?",
+                        "هذا الخادم على شبكتك ولا يستخدم تشفيرًا. أتصل به على أي حال؟",
                         listOf(
-                            MenuAction("Connect") { submit(address, allowLocal = true) },
-                            MenuAction("Cancel") {},
+                            MenuAction("اتصال") { submit(address, allowLocal = true) },
+                            MenuAction("إلغاء") {},
                         ),
                     ),
                 )
@@ -349,15 +349,15 @@ fun AddCustomSourceScreen(settings: CustomSourcesSettings, onAdded: (String) -> 
     }
     SourceTextEntry(
         initial = "",
-        description = "Source address",
+        description = "عنوان المصدر",
         placeholder = "https://",
         hint = when {
-            busy -> "Asking the source who it is…"
+            busy -> "جارٍ سؤال المصدر عن هويته…"
             problem != null -> problem!!
-            else -> "Type or paste the source's address, like https://addon.example.com."
+            else -> "اكتب أو الصق عنوان المصدر، مثل https://addon.example.com."
         },
         hintIsProblem = problem != null && !busy,
-        actionLabel = if (busy) "Adding…" else "Add source",
+        actionLabel = if (busy) "جارٍ الإضافة…" else "إضافة مصدر",
         offerPaste = true,
         enabled = !busy,
         url = true,
@@ -377,9 +377,9 @@ fun CustomSourceTextOptionScreen(settings: CustomSourcesSettings, id: String, ke
         initial = option.value,
         description = option.label,
         placeholder = "",
-        hint = "Sent to the source with every request.",
+        hint = "تُرسل إلى المصدر مع كل طلب.",
         hintIsProblem = false,
-        actionLabel = "Save",
+        actionLabel = "حفظ",
         offerPaste = true,
         enabled = true,
         url = false,
@@ -482,7 +482,7 @@ private fun SourceTextEntry(
         Spacer(Modifier.height(Spacing.l))
         Row(Modifier.fillMaxWidth()) {
             if (offerPaste) {
-                EntryButton("Paste", primary = false, modifier = Modifier.weight(1f), onClick = paste)
+                EntryButton("لصق", primary = false, modifier = Modifier.weight(1f), onClick = paste)
                 Spacer(Modifier.width(Spacing.m))
             }
             EntryButton(actionLabel, primary = true, modifier = Modifier.weight(if (offerPaste) 2f else 1f), onClick = submit)
